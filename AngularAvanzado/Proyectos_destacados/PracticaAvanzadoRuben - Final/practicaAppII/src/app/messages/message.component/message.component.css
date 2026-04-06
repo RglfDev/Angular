@@ -1,0 +1,38 @@
+/* Estilo base para el contenedor del mensaje */
+div.bg-info, div.bg-danger {
+    max-width: 550px;
+    margin: 0 auto 20px auto;
+    padding: 20px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    
+    /* ESQUINAS REDONDEADAS: El valor que querías */
+    border-radius: 15px !important; 
+}
+
+/* Variante INFO: Azul Eléctrico */
+div.bg-info {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: 2px solid #1e40af;
+}
+
+/* Variante ERROR: Rojo Intenso */
+div.bg-danger {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border: 2px solid #991b1b;
+}
+
+/* Texto del mensaje */
+h4 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    width: 100%;
+    text-align: center;
+    line-height: 1.4;
+    color: white; /* Aseguramos que sea blanco */
+}

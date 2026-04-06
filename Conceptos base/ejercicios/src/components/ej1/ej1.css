@@ -1,0 +1,25 @@
+.contenedor {
+    text-align: center;
+    margin-top: 50px;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+span{
+    font-size: 48px;
+    margin: 20px;
+}
+
+.button{
+    font-size: 16px;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.positive{
+    color:green;
+}
+
+.negative{
+    color:red;
+}

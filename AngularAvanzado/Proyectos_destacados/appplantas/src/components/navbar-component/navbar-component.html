@@ -1,0 +1,26 @@
+<!--HTML para el navbar -->
+<header>
+  <nav class="navbar navbar-expand-lg shadow-sm navbar-verde">
+    <!--Boton del logo que redirige al home -->
+    <div class="container">
+      <a class="navbar-brand fw-bold text-white navbar-cursor" (click)="toHome()">
+        <i class="bi bi-leaf-fill me-2"></i> AppPlants
+      </a>
+
+      <!--Botones para navegar al Home, a la lista y a Crear nueva planta -->
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link text-white navbar-cursor" (click)="toHome()">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white navbar-cursor" (click)="toPlants()">Lista de Plantas</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white navbar-cursor" (click)="toNew()">Nueva Planta</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

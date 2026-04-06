@@ -1,0 +1,39 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary"><i class="bi bi-film"></i> Catálogo de Películas</h2>
+    <span class="badge bg-secondary">{{ allMovies?.length }} películas encontradas</span>
+  </div>
+
+  <div class="table-responsive shadow-sm rounded">
+    <table class="table table-hover table-striped align-middle mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col" class="ps-4">ID</th>
+          <th scope="col">Título</th>
+          <th scope="col">Año</th>
+          <th scope="col">Género</th>
+          <th scope="col" class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let movie of allMovies">
+          <td class="ps-4 fw-bold text-muted">#{{ movie.id }}</td>
+          <td class="fw-semibold">{{ movie.title }}</td>
+          <td>
+            <span class="badge rounded-pill bg-light text-dark border">
+              {{ movie.year }}
+            </span>
+          </td>
+          <td>
+            <span class="text-capitalize">{{ movie.genre }}</span>
+          </td>
+          <td class="text-center">
+            <a [routerLink]="['/movies', movie.id]" class="btn btn-outline-primary btn-sm px-3">
+              Ver detalles
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

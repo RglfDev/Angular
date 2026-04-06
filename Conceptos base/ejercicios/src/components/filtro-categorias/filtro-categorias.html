@@ -1,0 +1,31 @@
+<div class="container mt-4">
+    <h1 class="mb-4">Filtrado de tarjetas por categoría</h1>
+
+    <div class="mb-4">
+        <label class="form-label">Filtrar por:</label>
+        <select
+          name="selectorCategoria"
+          class="form-select"
+          [(ngModel)]="categoriaSeleccionada">
+            <option *ngFor="let cat of categoriasUnicas" [value]="cat">
+                {{ cat }}
+            </option>
+        </select>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3" *ngFor="let c of filtrado()">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    {{ c.titulo }}
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ c.descripcion }}</p>
+                </div>
+                <div class="card-footer text-muted small">
+                    Categoría: {{ c.categoria }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

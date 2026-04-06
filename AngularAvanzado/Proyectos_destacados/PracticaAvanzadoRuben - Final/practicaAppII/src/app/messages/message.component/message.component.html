@@ -1,0 +1,6 @@
+<!-- Platnilla sencilla para mostrar los mensajes de estado del formulario-->
+
+<div *ngIf="lastMessage" class="bg-info text-white p-2 text-center"
+     [ngClass]="{'bg-danger': lastMessage.error}">
+    <h4>{{lastMessage.text}}</h4>
+</div>

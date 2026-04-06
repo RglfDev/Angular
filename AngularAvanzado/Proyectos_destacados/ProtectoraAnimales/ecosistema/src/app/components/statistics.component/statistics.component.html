@@ -1,0 +1,59 @@
+<div class="container mt-4">
+  <div class="row text-center g-4">
+    
+    <!-- Interfaz para mostrar estadísticas del ecosistema -->
+    <div class="col-md-4">
+      <div class="card h-100 border-primary shadow-sm">
+        <div class="card-body">
+          <div class="text-primary mb-2">
+            <i class="bi bi-bug-fill fs-1"></i> </div>
+          <h5 class="card-title text-muted">Total de Especies</h5>
+          <p class="display-5 fw-bold text-dark">{{ totalSpecies }}</p>
+          <div class="card-footer bg-transparent border-0 small text-muted">
+            Diversidad actual del ecosistema
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-success shadow-sm">
+        <div class="card-body">
+          <div class="text-success mb-2">
+            <i class="bi bi-people-fill fs-1"></i>
+          </div>
+          <!-- Mostramos la población total formateada con una pipe personalizada que formatea -->
+          <h5 class="card-title text-muted">Población Total</h5>
+          <p class="display-5 fw-bold text-dark">
+            {{ totalPopulation | populationFormat }}
+          </p>
+          <div class="card-footer bg-transparent border-0 small text-muted">
+            Individuos contabilizados
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-danger shadow-sm">
+        <div class="card-body">
+          <div class="text-danger mb-2">
+            <i class="bi bi-exclamation-triangle-fill fs-1"></i>
+          </div>
+
+          <!-- Mostramos el porcentaje de especies en riesgo de extinción -->
+          <h5 class="card-title text-muted">Riesgo de Extinción</h5>
+          <p class="display-5 fw-bold" 
+            [ngStyle]="{ 'color': (criticalSpecies | conservationStatus: totalSpecies) > 20 ? 'red' : 'green' }">
+   
+                {{ criticalSpecies | conservationStatus: totalSpecies }}%
+            </p>
+          <div class="card-footer bg-transparent border-0 small text-muted">
+            Especies en estado crítico
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

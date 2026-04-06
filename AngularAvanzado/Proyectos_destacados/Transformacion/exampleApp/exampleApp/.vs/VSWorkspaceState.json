@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\core",
+    "\\src\\app\\core\\form",
+    "\\src\\app\\messages\\message",
+    "\\src\\app\\validation"
+  ],
+  "SelectedNode": "\\src\\app\\validation\\prohibited.ts",
+  "PreviewInSolutionExplorer": false
+}

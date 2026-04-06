@@ -1,0 +1,12 @@
+.navbar-verde {
+  background-color: #2d6a4f;
+}
+
+.navbar-cursor {
+  cursor: pointer;
+}
+
+.navbar-cursor:hover {
+  color: rgba(255, 255, 255, 0.75) !important;
+  transition: color 0.2s ease;
+}

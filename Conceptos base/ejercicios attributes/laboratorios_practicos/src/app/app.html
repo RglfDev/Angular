@@ -1,0 +1,114 @@
+<!--Ejercicio 1 (Resaltar filas de una tabla)-->
+
+<h1>Resaltar filas de una tabla</h1>
+<div>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Edad</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let persona of personas">
+  <td appResaltarFilas 
+    [colorHover]="'lightblue'" 
+    [colorSeleccionado]="'lightgreen'"
+    (filasSeleccionadas)="onFilaSeleccionada($event)">{{persona.nombre}}</td>
+  <td appResaltarFilas 
+    [colorHover]="'lightblue'" 
+    [colorSeleccionado]="'lightgreen'"
+    (filasSeleccionadas)="onFilaSeleccionada($event)">{{persona.apellido}}</td>
+  <td appResaltarFilas 
+    [colorHover]="'lightblue'" 
+    [colorSeleccionado]="'lightgreen'"
+    (filasSeleccionadas)="onFilaSeleccionada($event)">{{persona.edad}}</td>
+</tr>
+    </tbody>
+  </table>
+</div>
+
+<!--Ejercicio 2 (Botones personalizados)-->
+<div class="mt-5">
+  <h1>Botones personalizados</h1>
+  <div>
+    <button appBotonesPersonalizados
+    (botonClickeado)="onBotonClickeado('Boton clickeado')">Botón 1</button>
+  </div>
+</div>
+
+<!--Ejercicio 3 (Validacion de Formulario)-->
+<div class="mb-3">
+  <label class="form-label">Nombre</label>
+  <input
+    appValidacionFormulario
+    #miValidacion="validacionDir" 
+    type="text"
+    name="nombre"
+    class="form-control"
+    [(ngModel)]="nombre">
+</div>
+
+<p *ngIf="errors.length > 0" class="text-danger">{{errors.join(', ')}}</p>
+
+<button 
+  type="button" 
+  class="btn btn-primary" 
+  (click)="ejecutarValidacion(nombre, miValidacion)">
+  Enviar
+</button>
+
+
+
+<!--Ejercicio 4: Tooltip Dinamico-->
+<div style="padding: 20px;">
+  <h3>Prueba de Tooltip Dinámico</h3>
+
+  <input type="text" [(ngModel)]="mensajeDinamico" placeholder="Cambia el tooltip...">
+
+  <br><br>
+
+  <button 
+    [appTooltipAvanzado]="mensajeDinamico" 
+    [colorFondo]="'blue'" 
+    [colorTexto]="'white'"
+    [tiempoAnimacion]="1000">
+    Pasa el ratón
+  </button>
+</div>
+
+<!--Ejercicio 5 (lista de elementos arrastrables)-->
+<div class="container mt-4">
+  <h2>Práctica 5: Selección y Arrastre Visual</h2>
+
+  <div class="d-flex gap-4 mt-4"> 
+    
+    <div style="width: 250px;">
+      <h4 class="h5">Lista de Frutas</h4>
+      <div 
+        *ngFor="let fruta of frutas" 
+        appOrdenarLista
+        [colorNormal]="'white'"
+        [colorSeleccionado]="'red'" 
+        [colorArrastre]="'lightblue'"
+        (click)="actualizarSeleccion(fruta)"
+        class="p-3 border mb-2 user-select-none">
+        {{ fruta }}
+      </div>
+    </div>
+
+    <div class="flex-grow-1 bg-light p-4 rounded shadow-sm border">
+      <h4 class="h5">Elementos Seleccionados:</h4>
+      <ul class="list-unstyled">
+        <li *ngFor="let item of listaSeleccionados" class="py-1 border-bottom">
+          {{ item }}
+        </li>
+      </ul>
+      <p *ngIf="listaSeleccionados.length === 0" class="text-secondary small">
+        No hay nada seleccionado aún.
+      </p>
+    </div>
+    </div>
+
+</div>

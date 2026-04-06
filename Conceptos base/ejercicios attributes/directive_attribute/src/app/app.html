@@ -1,0 +1,82 @@
+
+<!-- Primera directiva (resaltar-interactivo) -->
+<p
+appResaltarInteractivo
+[color]="'lightblue'"
+[hoverColor]="'orange'"
+data-mensaje=""Elemento a resaltar
+(elementoClickeado)="mostrarMensaje($event)"
+>Pasar el mouse y hacer click</p>
+
+
+<!-- Segunda directiva (aumentar-fuente) -->
+<p
+appAumentarFuente
+[tamaño]="18"
+[incremento]="6"
+(data-mensaje)="'Elemento con fuente aumentable'"
+(clickNotificado)="manejarClick($event)"
+>Pasar el mouse para aumentar el tamaño de la fuente y luego hacer click</p>
+
+<!-- Tercera directiva (resaltar-lista) -->
+
+<h3>Lista con ResaltarListaDirective</h3>
+<ul>
+  <li *ngFor="let item of items" appResaltarLista
+   [colorHover]="'lightyellow'"
+  [colorSeleccionado]="'orange'"
+  (itemSeleccionado)="recibirSeleccion($event)">
+    {{ item }}
+  </li>
+</ul>
+
+<p *ngIf="seleccionados().length > 0">
+Elemento seleccionado: {{ seleccionados().join(', ') }}
+</p>
+
+
+<!-- Cuarta directiva (borde-animado) -->
+
+<h3>Tarjetas </h3>
+
+<div *ngFor="let t of tarjetas"
+ appBordeAnimado
+  [colorInicial]="t.color"
+  [hoverColor]="t.hover"
+  [grosor]="'3px'"
+  (tarjetaClick)="manejarClickTarjeta($event)">
+  {{t.texto}}
+</div>
+
+<p *ngIf="logClick">
+  {{ logClick }}
+</p>
+
+
+<!-- Quinta directiva (validate-input) -->
+<h3>Validar Input</h3>
+<input type="text" 
+  appValidateInput
+  [colorInicial]="'green'" 
+  (valido)="handleValid($event)"
+  (messaje)="handleMessage($event)"
+>
+
+<p *ngIf="validationMessage">
+  {{ validationMessage }}
+</p>
+
+<!-- Sexta direciva (validator-profe) -->
+
+<h3>Validación de Input</h3>
+<input 
+  type="text" 
+  #input="validacionInput"  [(ngModel)]="valorInput"
+  appValidarInputDirective   [longitudMin]="5"
+/>
+<div>
+    <button (click)="validarCampo()">Validar</button>
+    <button (click)="resetearCampo()">Limpiar</button>
+</div>
+
+<p *ngIf="mensaje">{{ mensaje }}</p>

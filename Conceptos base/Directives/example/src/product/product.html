@@ -1,0 +1,225 @@
+<div class="container-fluid">
+  <div class="row p-2">
+    <div class="col-6">
+      <form novalidate #form="ngForm" (ngSubmit)="submitForm(form)">
+      <div class="bg-danger text-white p-2 mb-2"
+             *ngIf="formSubmitted && form.invalid">
+          There are problems with the form
+      <ul>
+        <li *ngFor="let error of getFormValidationMessages(form)">
+              {{error}}
+        </li>
+      </ul>
+      </div>
+    <div class="form-group">
+      <label>Product Name:</label>
+      <input class="form-control"
+                 [(ngModel)]="newProduct.name"
+                 name="name"
+                 #name="ngModel"
+                 required
+                 minlength="5"
+                 pattern="^[A-Za-z ]+$" />
+<!--<ul class="text-danger list-unstyled mt-1"
+            *ngIf="(formSubmitted || name.dirty) && name.invalid">
+<li *ngFor="let error of getValidationMessages(name)">{{error}}</li>
+</ul>-->
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+        <input class="form-control" name="category"
+          [(ngModel)]="newProduct.category" required />
+        </div>
+ 
+        <div class="form-group">
+          <label>Price</label>
+          <input class="form-control" name="price"
+          [(ngModel)]="newProduct.price" required type="number" />
+          </div>
+
+        <button class="btn btn-primary" type="submit"
+                [disabled]="formSubmitted && form.invalid"
+                [class.btn-secondary]="formSubmitted && form.invalid">
+          Create
+        </button>
+      </form>
+    </div>
+    <div class="col-6">
+      <div class="form-group bg-info text-white p-2">
+        <label>Name: </label>
+        <input class="bg-primary text-white form-control" 
+          [(paModel)]="newProduct.name" 
+          paModel />
+      </div>
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr><th></th><th>Name</th><th>Category</th><th>Price</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of getProducts(); let i = index"
+         
+        >
+          <td>{{i + 1}}</td>
+          <td pa-attr>{{item.name}}</td>
+          <td [pa-attr]="getProducts().length < 6 ? 'table-success' : 'table-warning'"
+            [pa-product] = "item"  (pa-category)="newProduct.category = $event" >{{item.category}}</td>
+          <td [pa-attr]="'table-info'">${{item.price}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+ 
+ 
+ 
+<!--
+  TEORIA:
+DIRECTIVAS BASICAS
+ngClass: asigna clases a elementos html
+ngStyle: adjudica estilos CSS
+ngIf: evalua una expresion bool
+ngSwitch: eleccion entre bloques
+ngTemplateOutlet: repite bloques de contenido
+ngFor: repite contenido por cada objeto de un array
+    Variables del ngFor:
+        index, odd, even, first, last, count
+ 
+ngModel: enlaza un elemento de formulario con una variable del componente, actualizando ambos automáticamente.
+  [(ngModel)] => se usa con el banana in a box
+ 
+ 
+  tres maneras de manejar un class en un html
+<div [class]="expresion" :evalua la expresion y la usa para reemeplazar un elemento html
+<div [class.myClass]="expresion": evalua la expresion y la adjudica a un elemento determinado myClass
+<div [myClass]="map" : adjudica elementos de multiples clases usando unu mapa de objetos
+-->
+<!--tres formas distintas de usar el data binding para estilos
+<div [style.myStyle]="expr" asigna unestilo al resultado de una expresion
+<div [style.myStyle.units]="expr" permite usar unidades de medida
+<div [ngClass]="map" multiples estilos en un mapa de estilos
+  -->
+<!--CLASE 1-->
+<!-- //Primera directiva -->
+<!-- <div class="text-black m-2">
+<div [class]="getClasses(1)">
+    The first product is: {{model.getProduct(1)?.name || 'None'}}
+</div>
+<div class="text-black m-2">
+<div [class]="getClasses(2)">
+      The first product is: {{model.getProduct(2)?.name || 'None'}}
+</div> -->
+<!-- //Segunda directiva -->
+<!--<div class="text-black m-2">
+<div [class]="getClasses(1)">
+    The first product is: {{model.getProduct(1)?.name || 'None'}}
+</div>
+<div class="p-2" [class.bg-success]="model.getProduct(2)?.price < 50"
+       [class.bg-info]="model.getProduct(2)?.price >= 50">
+> The second product is: {{model.getProduct(2)?.name || 'None'}}
+ 
+  </div>
+</div>-->
+<!-- //Tercera directiva -->
+<!--<div class="p-2" [ngClass]="{'bg-success': model.getProduct(3)?.price < 50, 'bg-info': model.getProduct(3)?.price >= 50}">
+  The third product is: {{ model.getProduct(3)?.name || 'None' }}
+</div>-->
+<!-- data binding para estilos -->
+<!--<div class="text-black m-2">
+<div class="p-2 bg-warning">
+    the <span [ngStyle]="getStyles(1)">First</span>
+    product is {{model.getProduct(1)?.name}}
+</div>
+ 
+  <div class="p-2 bg-info">
+    the <span [ngStyle]="getStyles(2)">second</span>
+    product is {{model.getProduct(2)?.name}}
+</div>
+</div>-->
+<!--
+ 
+DIRECTIVAS BASICAS
+ngClass:asigna clases a elementos html
+ngStyle: adjudica estilos CSS
+ngIf: evalua una expresion bool
+ngSwitch: eleccion entre bloques
+ngTemplateOutlet:repite bloques de contenido
+ 
+ 
+  tres maneras de manejar un class en un html
+<div [class]="expresion" :evalua la expresion y la usa para reemeplazar un elemento html
+<div [class.myClass]="expresion": evalua la expresion y la adjudica a un elemento determinado myClass
+<div [myClass]="map" : adjudica elementos de multiples clases usando unu mapa de objetos
+-->
+<!--tres formas distintas de usar el data binding para estilos
+<div [style.myStyle]="expr" asigna unestilo al resultado de una expresion
+<div [style.myStyle.units]="expr" permite usar unidades de medida
+<div [ngClass]="map" multiples estilos en un mapa de estilos
+  -->
+<!--CLASE 2
+ 
+<div class="text-black m-2">
+<div class="bg-info p-1">
+    There are {{getProductCount()}} products
+</div>
+<table class="table table-sm table-bordered mt-1 text-dark">
+<tr>
+<th>-/-</th>
+<th>Name</th>
+<th>Category</th>
+<th>Price</th>
+</tr>
+<tr *ngFor="let item of getProducts();
+        let i=index; let odd=odd; let last=last; let first=first;
+        let c=count;">
+<td [class.bg-primary]="odd" [class.bg-info]="!odd" [class.bg-warning]="first || last">{{i+1}} of {{c}}</td>
+<td [class.bg-primary]="odd" [class.bg-info]="!odd" [class.bg-warning]="first || last">{{item.name}}</td>
+<td [class.bg-warning]="first || last" [class.bg-primary]="odd" [class.bg-info]="!odd">{{item.category}}</td>
+<td [class.bg-warning]="first || last" [class.bg-primary]="odd" [class.bg-info]="!odd">{{item.price}}</td>
+</tr>
+</table>
+ 
+</div>-->
+<!--Plantilla: (template) el que lleva el # es el modelo, y se usa cuando el pones el ngtemplateOutlet=#ejemplo-->
+<!--<ng-template #titleTemplate let-text="title">
+<h4 class="p-2 bg-success text-white">{{text}}</h4>
+</ng-template>
+ 
+<ng-template [ngTemplateOutlet]="titleTemplate"
+             [ngTemplateOutletContext]="{title:'Header'}">
+ 
+</ng-template>
+ 
+<ng-template [ngTemplateOutlet]="titleTemplate"
+             [ngTemplateOutletContext]="{title:'Footer'}">
+ 
+</ng-template>-->
+
+
+
+        <!--VERSION ANTIGUA (SIN LAS FUNCIONES EN EL TS)-->
+<!--<li
+            *ngIf="name.errors?.['required']">
+            You must enter a product name
+</li>
+<li
+            *ngIf="name.errors?.['pattern']">
+            Product names can only contain letters and spaces
+</li>
+<li *ngIf="name.errors?.['minlength']">
+            Product names must be at least {{name.errors?.['minlength'].requiredLength}} characters
+</li>-->
+
+ 
+  <!--<div class="form-group text-dark">
+<input class="form-control"
+           placeholder="Enter product name"
+           [(ngModel)]="selectedProduct" />--> <!--(input)="selectedProduct = $any($event.target).value" Unidireccional-->
+<!--</div>
+ 
+  <div class="form-group text-dark">
+<input class="form-control"
+           placeholder="Enter product name"
+           [(ngModel)]="selectedProduct" />--> <!-- ngModel sirve para relacionar elementos de manera bidireccional -->
+<!--</div>-->
+ 

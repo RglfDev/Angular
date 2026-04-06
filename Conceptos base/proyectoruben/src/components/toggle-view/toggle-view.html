@@ -1,0 +1,13 @@
+
+<div class="mb-3">
+    <button 
+        type="button" 
+        class="btn" 
+        [class.btn-primary]="!showContent"
+        [class.btn-danger]="showContent"
+        (click)="showContent = !showContent">
+        {{ showContent ? 'Ocultar' : 'Mostrar' }} {{label}}
+    </button>
+</div>
+
+<ng-content *ngIf="showContent"></ng-content>

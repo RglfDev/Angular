@@ -1,0 +1,29 @@
+<table class="table table-sm table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Title</th>
+      <th>Seat Capacity</th>
+      <th>Instructor Name</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of getCourses()">
+      <td>{{item.id}}</td>
+      <td>{{item.title}}</td>
+      <td>{{item.seatCapacity}}</td>
+      <td>{{item.instructorName}}</td>
+      <td class="text-center">
+        <button class="btn btn-danger btn-sm m-1"
+                (click)="deleteCourse(item.id!)">
+          Delete
+        </button>
+        <button class="btn btn-warning btn-sm" (click)="editCourse(item.id!)">
+          Edit
+        </button>
+      </td>
+</tr>
+</tbody>
+</table>
+<button class="btn btn-primary" (click)="createCourse()">Create Course</button>

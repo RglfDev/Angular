@@ -1,0 +1,57 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <app-message [message]="messageService.message"></app-message>
+    <h2>Listado de Bandas</h2>
+    <button class="btn btn-primary" (click)="goToCreate()">
+      + Nueva Banda
+    </button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>País</th>
+          <th>Año de Formación</th>
+          <th>Géneros</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let band of getBands()">
+          <td>{{ band.id }}</td>
+          <td><strong>{{ band.name }}</strong></td>
+          <td>{{ band.originCountry }}</td>
+          <td>{{ band.yearFormed }}</td>
+          <td>
+            <span class="badge bg-info text-dark me-1">
+              {{ getGenresString(band.genres ?? []) }}
+            </span>
+          </td>
+          <td class="text-center">
+            <div class="btn-group" role="group">
+              <button 
+                class="btn btn-sm btn-warning" 
+                (click)="editBand(band.id!)">
+                Editar
+              </button>
+              <button 
+                class="btn btn-sm btn-danger" 
+                (click)="deleteBand(band.id!)">
+                Eliminar
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="getBands().length === 0">
+          <td colspan="6" class="text-center text-muted py-4">
+            No hay bandas registradas en el repositorio.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <div class="card p-4 shadow-sm">
+    <h2 class="text-center mb-4">Contador de palabras y letras</h2>
+    
+    <div class="mb-3">
+      <input
+        type="text"
+        maxlength="200"
+        name="inputFrase"
+        #textarea="ngModel"
+        [(ngModel)]="frase"
+        (ngModelChange)="descifrar()"
+        class="form-control"
+        [class.is-invalid]="letras == 200"
+        rows="10" 
+        cols="50"/>
+
+      <ul class="text-danger list-unstyled mt-2" 
+          *ngIf="(textarea.dirty || textarea.touched) && letras == 200"> 
+          <li><i class="bi bi-exclamation-triangle"></i> Solo puedes poner hasta 200 caracteres</li> 
+      </ul>
+    </div>
+    
+    <div class="mt-3 p-3 bg-light border rounded">
+      <h3 class="h5">Número de palabras: <span class="badge bg-primary">{{ palabras }}</span></h3>
+      <h3 class="h5">Número de letras: <span class="badge bg-secondary">{{ letras }}</span></h3>
+      
+      <button type="button" class="btn btn-danger mt-3" (click)="resetInput()">Reset</button>
+    </div>
+  </div>
+</div>

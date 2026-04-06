@@ -1,0 +1,57 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary text-uppercase fw-bold">
+      <i class="bi bi-controller"></i> Inventario de Juegos
+    </h2>
+    <a routerLink="/new" class="btn btn-success shadow-sm">
+      <i class="bi bi-plus-lg"></i> Añadir Nuevo Juego
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th class="ps-4">ID</th>
+            <th>Título</th>
+            <th>Género</th>
+            <th>Año</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="games.length === 0">
+            <td colspan="5" class="text-center py-4 text-muted">
+              No hay juegos registrados en la base de datos.
+            </td>
+          </tr>
+
+          <tr *ngFor="let game of games">
+            <td class="ps-4 text-muted fw-bold">#{{ game.id }}</td>
+            <td>
+              <span class="fw-semibold text-dark">{{ game.title }}</span>
+            </td>
+            <td>
+              <span class="badge bg-info text-dark opacity-75">
+                {{ game.genre }}
+              </span>
+            </td>
+            <td>{{ game.year }}</td>
+            <td class="text-center">
+              <div class="btn-group" role="group">
+                <button (click)="editGame(game.id)" class="btn btn-outline-primary btn-sm" title="Editar">
+                  <i class="bi bi-pencil"></i> Editar
+                </button>
+                
+                <button (click)="deleteGame(game.id)" class="btn btn-outline-danger btn-sm" title="Eliminar">
+                  <i class="bi bi-trash"></i> Borrar
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

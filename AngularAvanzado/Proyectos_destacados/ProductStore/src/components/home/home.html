@@ -1,0 +1,41 @@
+<div class="container mt-5">
+  <div class="p-5 mb-4 bg-light rounded-3 border shadow-sm">
+    <div class="container-fluid py-5 text-center">
+      <h1 class="display-5 fw-bold text-primary">Gestión de Inventario</h1>
+      <p class="col-md-12 fs-4 text-muted">
+        Bienvenido al panel de administración. Desde aquí puedes gestionar todo tu catálogo de
+        productos y organizar las categorías de forma rápida y sencilla.
+      </p>
+      <hr class="my-4" />
+
+      <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+        <button type="button" class="btn btn-primary btn-lg px-4 gap-3" (click)="goToProducts()">
+          <i class="bi bi-box-seam"></i> Gestionar Productos
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-lg px-4"
+          (click)="goToCategories()"
+        >
+          <i class="bi bi-tags"></i> Ver Categorías
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row align-items-md-stretch">
+    <div class="col-md-6">
+      <div class="h-100 p-5 text-white bg-dark rounded-3">
+        <h2>Productos</h2>
+        <p>Añade, edita o elimina artículos de tu base de datos en tiempo real.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="h-100 p-5 bg-light border rounded-3">
+        <h2>Categorías</h2>
+        <p>Organiza tu catálogo por secciones para mejorar la navegación.</p>
+      </div>
+    </div>
+  </div>
+</div>

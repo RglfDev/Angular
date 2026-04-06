@@ -1,0 +1,22 @@
+<div>
+    <div>
+        <h1>Generador automático de contraseñas</h1>
+    </div>
+    <form #form="ngForm" (ngSubmit)="submitForm()">
+        <label>Introduce el numero de caracteres de largo</label>
+    <input
+    type="number"
+    name="inputLong"
+    #inputLong="ngModel"
+    [(ngModel)]="longitud"/>
+
+    <button type="submit">Generar</button>
+    </form>
+    <div>
+        <h4>Contraseña generada: {{nuevaContrasena}}</h4>
+    </div>
+    <div>
+        <button (click)="copy()">Copiar</button>
+    </div>
+</div>
+

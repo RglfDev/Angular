@@ -1,0 +1,302 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\form\\form.component.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\core\\form\\form.component.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\form\\form.component.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\core\\form\\form.component.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\validation-helper.pipe.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\core\\validation-helper.pipe.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\prohibited.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\validation\\prohibited.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\filteredFormArray.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\core\\filteredFormArray.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\unique.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\validation\\unique.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\form\\form.component.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\core\\form\\form.component.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\hilow.directive.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\validation\\hilow.directive.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\limit.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\validation\\limit.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\validation-errors.directive.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\core\\validation-errors.directive.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\model\\static.datasource.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\model\\static.datasource.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\model\\product.model.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\model\\product.model.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 17,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:11:0:{2456bd12-ecf7-4988-a4a6-67d49173f565}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:12:0:{2456bd12-ecf7-4988-a4a6-67d49173f565}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:13:0:{2456bd12-ecf7-4988-a4a6-67d49173f565}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:14:0:{2456bd12-ecf7-4988-a4a6-67d49173f565}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:618693198:0:{13143d73-808b-4a2f-bebb-ccbe9c93fe37}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{a80febb4-e7e0-4147-b476-21aaf2453969}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "form.component.css",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\form\\form.component.css",
+              "RelativeDocumentMoniker": "src\\app\\core\\form\\form.component.css",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\form\\form.component.css",
+              "RelativeToolTip": "src\\app\\core\\form\\form.component.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-02-12T11:23:50.447Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "prohibited.ts",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\prohibited.ts",
+              "RelativeDocumentMoniker": "src\\app\\validation\\prohibited.ts",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\prohibited.ts",
+              "RelativeToolTip": "src\\app\\validation\\prohibited.ts",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAIwBwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-12T11:21:59.232Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "unique.ts",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\unique.ts",
+              "RelativeDocumentMoniker": "src\\app\\validation\\unique.ts",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\unique.ts",
+              "RelativeToolTip": "src\\app\\validation\\unique.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-12T10:54:26.996Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "hilow.directive.ts",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\hilow.directive.ts",
+              "RelativeDocumentMoniker": "src\\app\\validation\\hilow.directive.ts",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\hilow.directive.ts",
+              "RelativeToolTip": "src\\app\\validation\\hilow.directive.ts",
+              "ViewState": "AgIAABUAAAAAAAAAAAAIwBoAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-12T10:46:56.659Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "validation-helper.pipe.ts",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\validation-helper.pipe.ts",
+              "RelativeDocumentMoniker": "src\\app\\core\\validation-helper.pipe.ts",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\validation-helper.pipe.ts",
+              "RelativeToolTip": "src\\app\\core\\validation-helper.pipe.ts",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-12T10:31:26.705Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "limit.ts",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\limit.ts",
+              "RelativeDocumentMoniker": "src\\app\\validation\\limit.ts",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\validation\\limit.ts",
+              "RelativeToolTip": "src\\app\\validation\\limit.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-12T10:23:36.633Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "filteredFormArray.ts",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\filteredFormArray.ts",
+              "RelativeDocumentMoniker": "src\\app\\core\\filteredFormArray.ts",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\filteredFormArray.ts",
+              "RelativeToolTip": "src\\app\\core\\filteredFormArray.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-12T10:17:41.591Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "validation-errors.directive.ts",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\validation-errors.directive.ts",
+              "RelativeDocumentMoniker": "src\\app\\core\\validation-errors.directive.ts",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\validation-errors.directive.ts",
+              "RelativeToolTip": "src\\app\\core\\validation-errors.directive.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-12T10:07:55.534Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "form.component.html",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\form\\form.component.html",
+              "RelativeDocumentMoniker": "src\\app\\core\\form\\form.component.html",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\form\\form.component.html",
+              "RelativeToolTip": "src\\app\\core\\form\\form.component.html",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADYAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-12T09:15:31.605Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "form.component.ts",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\form\\form.component.ts",
+              "RelativeDocumentMoniker": "src\\app\\core\\form\\form.component.ts",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\core\\form\\form.component.ts",
+              "RelativeToolTip": "src\\app\\core\\form\\form.component.ts",
+              "ViewState": "AgIAACMAAAAAAAAAAAAAACwAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-12T08:45:17.566Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "static.datasource.ts",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\model\\static.datasource.ts",
+              "RelativeDocumentMoniker": "src\\app\\model\\static.datasource.ts",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\model\\static.datasource.ts",
+              "RelativeToolTip": "src\\app\\model\\static.datasource.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-12T08:44:23.102Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "product.model.ts",
+              "DocumentMoniker": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\model\\product.model.ts",
+              "RelativeDocumentMoniker": "src\\app\\model\\product.model.ts",
+              "ToolTip": "C:\\Laboratorios_Angular_Clase\\exampleApp\\exampleApp\\src\\app\\model\\product.model.ts",
+              "RelativeToolTip": "src\\app\\model\\product.model.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-12T08:43:58.946Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 4,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

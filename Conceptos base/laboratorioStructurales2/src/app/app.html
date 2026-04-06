@@ -1,0 +1,14 @@
+<h2>Pane de Gestion de Usuarios</h2>
+
+<input type="text"
+[(ngModel)]="buscar"
+placeholder="Buscar usuario por nombre"
+/>
+
+<hr>
+<ul>
+  <li *appFiltrarLista="let user of usuarios; texto: buscar">{{ user }}</li>
+</ul>
+
+
+<p>Aqui buscamos para el criterio de busqueda "{{buscar}}"</p>

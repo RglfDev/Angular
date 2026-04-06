@@ -1,0 +1,109 @@
+<div class="row justify-content-center p-2">
+    <div class="col-12">
+        <div class="card shadow border-0 overflow-hidden">
+            
+            <div class="card-header bg-warning border-0 py-3">
+                <h3 class="text-white text-center mb-0 fw-bold">
+                    {{ newCourse.id ? 'Editar Curso' : 'Agregar Nuevo Curso' }}
+                </h3>
+            </div>
+
+            <div class="card-body p-4 bg-light">
+                <form novalidate #form="ngForm" (ngSubmit)="submitForm(form)">
+
+                    <div class="alert alert-danger border-0 shadow-sm mb-4"
+                         *ngIf="formSubmitted && form.invalid">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="fw-bold">Por favor corrija lo siguiente:</span>
+                        </div>
+                        <ul class="mb-0 small">
+                            <li *ngFor="let error of getFormValidationMessages(form)">
+                                {{error}}
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary small text-uppercase">Título del Curso</label>
+                        <input class="form-control form-control-lg shadow-sm border-0"
+                               name="title"
+                               placeholder="e.g. Advanced Angular"
+                               [(ngModel)]="newCourse.title"
+                               #title="ngModel"
+                               required
+                               minlength="5"
+                               pattern="^[A-Za-z ]+$" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary small text-uppercase">Capacidad de Asientos</label>
+                        <div class="input-group shadow-sm">
+                            <span class="input-group-text bg-white border-0 text-muted">#</span>
+                            <input type="number"
+                                   class="form-control form-control-lg border-0"
+                                   name="seatCapacity"
+                                   placeholder="mín 20"
+                                   #seatCapacity="ngModel"
+                                   [(ngModel)]="newCourse.seatCapacity" 
+                                   required
+                                   min="20" />
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary small text-uppercase">Porcentaje de Ocupación</label>
+                        <select class="form-select" [(ngModel)]="newCourse.percentageOccupancy" name="percentageOccupancy">
+                            <option [value]="0">None</option>
+                            <option [value]="25">{{0.25 | percent}}</option>
+                            <option [value]="50">{{0.50 | percent}}</option>
+                            <option [value]="75">{{0.75 | percent}}</option>
+                            <option [value]="100">{{1.00 | percent}}</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary small text-uppercase">Nombre del Instructor</label>
+                        <input class="form-control form-control-lg shadow-sm border-0" 
+                               name="instructorName" 
+                               placeholder="Nombre completo"
+                               #instructorName="ngModel"
+                               [(ngModel)]="newCourse.instructorName"
+                               minlength="3"
+                               pattern="^[A-Za-z ]+$" 
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary small text-uppercase">Descripción</label>
+                        <textarea class="form-control shadow-sm border-0"
+                                  name="description"
+                                  rows="3"
+                                  placeholder="Ingrese detalles del curso..."
+                                  [(ngModel)]="newCourse.description"
+                                  #description="ngModel"
+                                  minlength="10"
+                                  maxlength="100"></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button class="btn btn-lg shadow-sm rounded-pill fw-bold transition-all" 
+                                type="submit"
+                                [class.btn-warning]="!(formSubmitted && form.invalid)"
+                                [class.btn-secondary]="formSubmitted && form.invalid"
+                                [class.text-white]="!(formSubmitted && form.invalid)"
+                                [disabled]="formSubmitted && form.invalid">
+                            <span *ngIf="!newCourse.id">Crear Curso</span>
+                            <span *ngIf="newCourse.id">Actualizar Curso</span>
+                        </button>
+
+                        <button class="btn btn-lg btn-outline-secondary shadow-sm rounded-pill fw-bold transition-all" 
+                                type="button"
+                                (click)="resetForm()">
+                            Restablecer Formulario
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

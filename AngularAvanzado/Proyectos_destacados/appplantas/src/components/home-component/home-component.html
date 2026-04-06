@@ -1,0 +1,16 @@
+<!-- HTML para el home, que incluye una imagen del girasol, estilos css y un par de botones para ir a la tabla o aa crear -->
+<div class="home-wrapper min-vh-100 d-flex align-items-center justify-content-center">
+  <div class="home-card card p-5 text-center">
+    <h1 class="display-4 fw-bold mb-2">AppPlants</h1>
+    <p class="lead mb-3 text-center">¡Ya no se te morirán las plantas, nosotros te lo mostramos!</p>
+    <img src="assets/girasol.avif" class="flor-imagen" alt="capullo girasol" />
+    <div class="d-flex gap-3 justify-content-center mt-4">
+      <button class="btn btn-lg btn-hoja-derecha" (click)="goToPlants()">
+        <i class="bi bi-flower1 me-1"></i> Ver Plantas
+      </button>
+      <button class="btn btn-lg btn-hoja-izquierda" (click)="goToNew()">
+        <i class="bi bi-plus-lg me-1"></i> Nueva Planta
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,102 @@
+<!-- <div class="text-black m-2">
+  <div [ngClass]="getClasses(1)">
+    Teh first course is {{model.getCourse(1).title}}
+  </div>
+  <div [ngClass]="getClasses(2)">
+    The second Course is {{model.getCourse(4).title}}
+  </div>
+  <div class="p-2"
+    [ngClass]="{' bg-success':model.getCourse(1)?.seatCapacity > 10, 'bg-info':model.getCourse(2)?.seatCapacity > 10}">
+    Total of courses = {{model.getCourses().length}}
+  </div>
+
+  <!-- Ejercicio tema 10 
+  <div class="p-2" [class.bg-warning]="model.getCourse(1).seatCapacity<17"
+    [class.bg-success]="model.getCourse(1).seatCapacity>17">
+    4. The first course is {{model.getCourse(1).title}}
+  </div>
+</div>
+
+<div class="p-2" [ngClass]="getClassMap(3)">
+  Total of courses = {{model.getCourses().length}}
+</div>
+
+<!-- Ejercicios Styles
+<!-- Ej 10.1
+
+<div class="p-2">
+  <span [ngClass]="getStylesEjUno(2)">The second course of the first exercise of styles is
+    {{model.getCourse(2).title}}</span>
+</div>
+
+<!-- Ej 10.2
+<div class="p-2">
+  <span [ngClass]="getStylesEjDos(1)">The first course of the second exercise of styles is
+    {{model.getCourse(2).title}}</span>
+</div>
+
+<div class="p-2">
+  <span [ngClass]="getStylesEjDos(2)">The second course of the second exercise of styles is
+    {{model.getCourse(2).title}}</span>
+</div>
+
+<div class="p-2">
+  <span [ngClass]="getStylesEjDos(3)">The third course of the second exercise of styles is
+    {{model.getCourse(2).title}}</span>
+</div>
+
+<!-- Ej 10.3
+<div class="p-2">
+  <span [ngStyle]="getStylesEjTres(1)">The first course of the third exercise of styles is
+    {{model.getCourse(1).title}}</span>
+</div>
+
+<div class="p-2">
+  <span [ngStyle]="getStylesEjTres(2)">The second course of the third exercise of styles is
+    {{model.getCourse(2).title}}</span>
+</div>
+
+<div class="p-2">
+  <span [ngStyle]="getStylesEjTres(3)">The third course of the third exercise of styles is
+    {{model.getCourse(3).title}}</span>
+</div>
+
+<div class="p-2">
+  <span [ngStyle]="getStylesEjTres(4)">The fourth course of the third exercise of styles is
+    {{model.getCourse(4).title}}</span>
+</div> -->
+<div class="zona-escolar min-vh-100">
+<div class="container-fluid bg-light min-vh-100">
+  <div class="row justify-content-center p-2">
+    <div class="col-12">
+      <h1 class="text-center my-4 text-primary fw-bold">Gestión de Cursos</h1>
+    </div>
+
+    <div class="col-11 col-xl-10">
+      <div class="row">
+        
+        <div class="col-12 col-md-5 col-lg-4 mb-4">
+          <div class="h-100">
+            <app-toggle-view label="formulario">
+              <app-course-form (paNewCourse)="addCourse($event)"></app-course-form>
+            </app-toggle-view>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-7 col-lg-8 mb-4">
+          <div class="h-100">
+            <app-toggle-view label="tabla">
+              <app-course-table 
+                [model]="model"
+                (courseToEdit)="handleTableSelection($event)"
+                (courseToDelete)="deleteCourse($event)">
+              </app-course-table>
+            </app-toggle-view>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</div>

@@ -1,0 +1,80 @@
+<!-- 
+ Formulario de creacion / edicion de cursos:
+    - El formulario se muestra en el componente "FormComponent" y se utiliza para crear un nuevo curso o editar uno existente.
+    -En el he añadido dos nuevas propiedades a añadir a los cursos:
+        * percentageOccupancy: un número que representa el porcentaje de ocupación del curso (0-100).
+        * description: un texto que describe el curso.
+    -Tambien he añadido un sistema de validaciones sencillo para cada campo del formulario,
+     con mensajes de error específicos para cada tipo de validación.
+ 
+ -->
+<form #form="ngForm" (ngSubmit)="submitForm(form)" (reset)="form.resetForm()">
+    
+    <div class="form-group mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" [(ngModel)]="newCourse.title" 
+               required #title="ngModel" [class.is-invalid]="title.invalid && title.touched" />
+        <div *ngIf="title.invalid && title.touched" class="text-danger small">
+            Title is required.
+        </div>
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Seat Capacity</label>
+        <input type="number" name="seatCapacity" class="form-control" [(ngModel)]="newCourse.seatCapacity" 
+               required min="10" #capacity="ngModel" [class.is-invalid]="capacity.invalid && capacity.touched" />
+        <div *ngIf="capacity.invalid && capacity.touched" class="text-danger small">
+            <span *ngIf="capacity.errors?.['required']">Seat capacity is required.</span>
+            <span *ngIf="capacity.errors?.['min']">There must be at least 10 seats.</span>
+        </div>
+    </div>
+
+    <!--Uso la Pipe "percent" para sacar un porcentaje numérico de los valores directamente en la interfaz del selector-->
+    <div class="mb-3">
+        <label class="form-label fw-bold text-secondary small text-uppercase">Occupancy</label>
+        <select class="form-select" [(ngModel)]="newCourse.percentageOccupancy" name="percentageOccupancy" 
+                required #occupancy="ngModel" [class.is-invalid]="occupancy.invalid && occupancy.touched">
+            <option [ngValue]="0">None</option>
+            <option [ngValue]="25">{{0.25 | percent}}</option>
+            <option [ngValue]="50">{{0.50 | percent}}</option>
+            <option [ngValue]="75">{{0.75 | percent}}</option>
+            <option [ngValue]="100">{{1.00 | percent}}</option>
+        </select>
+        <div *ngIf="occupancy.invalid && occupancy.touched" class="text-danger small">
+            Select an occupancy level.
+        </div>
+    </div>
+
+    <div class="form-group mb-3">
+        <label class="form-label">Instructor</label>
+        <input type="text" name="instructorName" class="form-control" [(ngModel)]="newCourse.instructorName" 
+               required pattern="^[a-zA-Z ]+$" #instructor="ngModel" [class.is-invalid]="instructor.invalid && instructor.touched" />
+        <div *ngIf="instructor.invalid && instructor.touched" class="text-danger small">
+            <span *ngIf="instructor.errors?.['required']">Instructor name is required.</span>
+            <span *ngIf="instructor.errors?.['pattern']">Only letters and spaces are allowed.</span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-bold text-secondary small text-uppercase">Description</label>
+        <textarea class="form-control shadow-sm" name="description" rows="3" 
+                  [(ngModel)]="newCourse.description" #description="ngModel" 
+                  required minlength="10" maxlength="100" 
+                  [class.is-invalid]="description.invalid && description.touched">
+        </textarea>
+        <div *ngIf="description.invalid && description.touched" class="text-danger small">
+            <span *ngIf="description.errors?.['required']">Description is required.</span>
+            <span *ngIf="description.errors?.['minlength']">At least 10 characters.</span>
+        </div>
+    </div>
+
+    <!--Boton que según si el formulario está en modo edición o creación, muestra un botón de "Save" o "Create" respectivamente.
+    En el css se han aplicado diferentes estilos para segun si es edicion o creacion y que el boton cambie de apariencia, para que
+    el usuario vea mejor el modo en el que se encuentra-->
+    <div class="mt-2">
+        <button type="submit" class="btn" [ngClass]="editing ? 'btn-warning' : 'btn-primary'" [disabled]="form.invalid">
+            {{editing ? "Save" : "Create"}}
+        </button>
+        <button type="reset" class="btn btn-secondary m-1">Cancel</button>
+    </div>
+</form>

@@ -1,0 +1,61 @@
+.btn-nueva-planta {
+  border: 2px solid #1b4332;
+  color: #1b4332;
+  background-color: transparent;
+}
+
+.btn-nueva-planta:hover {
+  background-color: #1b4332;
+  color: white;
+}
+
+.home-card {
+  max-width: 650px;
+  width: 100%;
+  border: 10px solid #2d6a4f;
+  box-shadow: 0 4px 15px rgba(45, 106, 79, 0.3);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.btn-hoja-izquierda {
+  background-color: #2d6a4f;
+  border: none;
+  color: white;
+  border-radius: 50% 0 50% 0;
+  padding: 10px 30px;
+}
+
+.btn-hoja-izquierda:hover {
+  background-color: #1b4332;
+  color: white;
+}
+
+.btn-hoja-derecha {
+  background-color: transparent;
+  border: 2px solid #2d6a4f;
+  color: #2d6a4f;
+  border-radius: 0 50% 0 50%;
+  padding: 10px 30px;
+}
+
+.btn-hoja-derecha:hover {
+  background-color: #2d6a4f;
+  color: white;
+}
+
+.flor-imagen {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 182, 193, 0.6);
+  margin: 0 auto;
+  display: block;
+}
+
+.tallo {
+  width: 4px;
+  height: 40px;
+  background-color: #2d6a4f;
+  margin: 0 auto;
+}

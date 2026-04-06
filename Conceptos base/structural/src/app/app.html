@@ -1,0 +1,37 @@
+<h2>Panel de gestion de Cursos</h2>
+
+<h3>Panel de ngIf</h3>
+
+<button
+ (click)="toggle()">Mostrar/Ocultar</button>
+<div *ngIf="mostrar">Panel a mostrar u ocultar</div>
+
+
+<h3>Recorrido por coleccion</h3>
+
+<ul>
+  <li *ngFor="let curso of cursos; let i = index">{{i + 1}}. {{curso}}</li>
+</ul>
+
+
+<select [(ngModel)]="modulo">
+  <option value="">Seleccione un modulo</option>
+  <option value="angular">Angular</option>
+  <option value="react">React</option> 
+  <option value="componentes">Componentes</option>
+</select>
+
+<div [ngSwitch]="modulo">
+  <p *ngSwitchCase="'angular'">Modulo de Angular</p>
+  <p *ngSwitchCase="'react'">Modulo de React</p>
+  <p *ngSwitchCase="'componentes'">Modulo de Componentes</p>
+  <p *ngSwitchDefault>Seleccione un modulo</p>
+
+
+  <h2>Elementos que usan la directiva estructural:</h2>
+
+  <h3>Panel de directiva</h3>
+
+<button
+ (click)="toggle()">Mostrar/Ocultar</button>
+<div *appMostrarPanel="mostrar">Panel a mostrar u ocultar</div>

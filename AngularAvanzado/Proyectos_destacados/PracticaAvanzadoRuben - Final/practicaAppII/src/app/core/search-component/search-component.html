@@ -1,0 +1,23 @@
+<!-- Plantilla para el campo de búsqueda por titulo y el selector de ocupacion-->
+
+<!--A traves del metodo del componente (onSearch) se busca la palabra escrita en tiempo real -->
+<div class="row g-2 bg-light p-3 border rounded mb-5">
+  <div class="col-md-8">
+    <label class="form-label">Search by Title</label>
+    <input type="text" 
+           class="form-control" 
+           placeholder="Ej Angular..." 
+           (input)="onSearch($event.target.value)">
+  </div>
+
+  <!-- De igual manera que el anterior, este filstra la busqueda mostrando los cursos con ocupacion superior a la de sus options-->
+  <div class="col-md-4">
+    <label class="form-label">Min. Capacity</label>
+    <select class="form-select" (change)="onCapacityChange($any($event.target).value)">
+      <option value="0">all</option>
+      <option value="10">+10</option>
+      <option value="20">+30</option>
+      <option value="50">+50</option>
+    </select>
+  </div>
+</div>

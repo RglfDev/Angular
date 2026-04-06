@@ -1,0 +1,7 @@
+<div class="contenedor">
+    <h1>Contador interactivo</h1>
+    <button class="button" (click)="decrementar()">-</button>
+    <span [ngClass]="{'positive': contador > 0, 'negative': contador < 0}">{{ contador }}</span>
+    <button class="button" (click)="incrementar()">+</button>
+    <button class="button" (click)="resetear()">Resetear</button>
+</div>

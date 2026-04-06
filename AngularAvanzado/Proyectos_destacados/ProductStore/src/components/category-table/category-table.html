@@ -1,0 +1,63 @@
+<div class="container mt-4">
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <h2 class="mb-0">Gestión de Categorías</h2>
+      <button class="btn btn-primary" (click)="createCategory()">
+        <i class="bi bi-plus-circle"></i> Nueva Categoría
+      </button>
+    </div>
+
+    <div class="card-body">
+      <table class="table table-hover table-striped border">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th class="text-center">Nº Productos</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let cat of getCategories()"
+            [class.table-primary]="categoryToEdit?.id === cat.id"
+            style="cursor: pointer"
+          >
+            <td>{{ cat.id }}</td>
+            <td>{{ cat.name }}</td>
+
+            <td class="text-center">
+              <span class="badge bg-info text-dark">
+                {{ getPProductsByCategory(cat.id!)?.length ?? 0 }}
+              </span>
+            </td>
+
+            <td class="text-center">
+              <button
+                class="btn btn-sm btn-warning me-2"
+                (click)="editCategory(cat.id!); $event.stopPropagation()"
+              >
+                Editar
+              </button>
+              <button
+                class="btn btn-sm btn-danger"
+                [disabled]="(getPProductsByCategory(cat.id!)?.length ?? 0) > 0"
+                (click)="deleteCategory(cat.id!); $event.stopPropagation()"
+              >
+                Eliminar
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="getCategories().length === 0">
+            <td colspan="4" class="text-center text-muted py-4">No hay categorías disponibles.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="mt-5">
+    <app-category-form [categoryData]="categoryToEdit"></app-category-form>
+  </div>
+</div>

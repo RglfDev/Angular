@@ -1,0 +1,149 @@
+
+<div>
+  <!-- *ngIf-->
+</div><div class="text-white m-2">
+  <div class="bg-info p-2">
+    There are {{getProductCount()}} products available.
+</div>
+<div *ngIf="getProductCount() > 4" class="bg-info p-2 mt-2">
+  There are more than 4 products in this model
+</div>
+<div *ngIf="getProductByPosition(0).name !== 'Kayak'" class="bg-danger p-2 mt-2">
+  The first product isn't named "Kayak"
+</div>
+
+
+<!-- ------------------------------------- -->
+ <!-- *ngSwitch-->
+<div class="bg-info p-2 mt-1" [ngSwitch]="getProductCount()">
+  <span *ngSwitchCase="2">There are 2 products</span>
+  <span *ngSwitchCase="5">There are 5 products</span>
+  <span *ngSwitchDefault>This is the default</span>
+</div>
+</div>
+
+<!-- ------------------------------------- -->
+ <!-- *ngFor-->
+<div class="text-white m-2">
+  Normal For
+  <table class="table table-bordered table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Name</th><th>Category</th><th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of model.getProducts()">
+        <td>{{p.name}}</td>
+        <td>{{p.category}}</td>
+        <td>\${{p.price}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ------------------------------------- -->
+ <!-- *ngFor-->
+<div class="text-white m-2">
+  For with index:
+  <table class="table table-bordered table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Id</th><th>Name</th><th>Category</th><th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of model.getProducts(); let i = index">
+        <td>{{i + 1}}</td>
+        <td>{{p.name}}</td>
+        <td>{{p.category}}</td>
+        <td>\${{p.price}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ------------------------------------- -->
+ <!-- *ngFor on index y odd-->
+<div class="text-white m-2">
+  For with index:
+  <table class="table table-bordered table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Id</th><th>Name</th><th>Category</th><th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of model.getProducts(); let i = index; let odd = odd">
+        <td [class.bg-primary]="odd" [class.bg-info]="!odd">{{i + 1}}</td>
+        <td [class.bg-primary]="odd" [class.bg-info]="!odd">{{p.name}}</td>
+        <td [class.bg-primary]="odd" [class.bg-info]="!odd">{{p.category}}</td>
+        <td [class.bg-primary]="odd" [class.bg-info]="!odd">\${{p.price}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ------------------------------------- -->
+ <!-- *ngFor con first y last-->
+<div class="text-white m-2">
+  For with index:
+  <table class="table table-bordered table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Id</th><th>Name</th><th>Category</th><th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of model.getProducts(); let i = index; let odd = odd;
+       let first = first; let last = last">
+        <td [class.bg-warning]="first || last">{{i + 1}}</td>
+        <td [class.bg-primary]="odd" [class.bg-info]="!odd">{{p.name}}</td>
+        <td [class.bg-primary]="odd" [class.bg-info]="!odd">{{p.category}}</td>
+        <td [class.bg-primary]="odd" [class.bg-info]="!odd">\${{p.price}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ------------------------------------- -->
+ <!-- *ngFor con count -->
+<div class="text-white m-2">
+  For with index:
+  <table class="table table-bordered table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Id</th><th>Name</th><th>Category</th><th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of model.getProducts(); let i = index; let odd = odd;
+       let first = first; let last = last; let count = count">
+        <td [class.bg-warning]="first || last">{{i + 1}} of {{count}}</td>
+        <td [class.bg-primary]="odd" [class.bg-info]="!odd">{{p.name}}</td>
+        <td [class.bg-primary]="odd" [class.bg-info]="!odd">{{p.category}}</td>
+        <td [class.bg-primary]="odd" [class.bg-info]="!odd">\${{p.price}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ------------------------------------- -->
+ <!-- ------------------------------------- -->
+  <!-- ng-template -->
+   <ng-template #titleTemplate>
+    <h4 class="p2 bg-success text-white">Repeat content</h4>
+   </ng-template>
+
+   <ng-template [ngTemplateOutlet]="titleTemplate"></ng-template>
+   <div class="bg-info p-2">Titulo cualquiera</div>
+
+    <!-- ------------------------------------- -->
+  <!-- ng-template con variable-->
+   <ng-template #titleTemplateTwo let-text="title">
+    <h4 class="p2 bg-success text-white">{{text}}</h4>
+   </ng-template>
+
+   <ng-template [ngTemplateOutlet]="titleTemplateTwo"
+   [ngTemplateOutletContext]="{title: 'Header'}" ></ng-template>
+   <div class="bg-info p-2">Titulo cualquiera</div>

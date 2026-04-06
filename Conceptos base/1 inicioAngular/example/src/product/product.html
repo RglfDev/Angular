@@ -1,0 +1,66 @@
+<!-- <div [ngClass]="getClasses"> -->
+<!-- there are {{model.getProducts().length}} products in the model. -->
+<!-- </div> -->
+
+
+<!-- <div class="form-group m-2">
+  <label>Name:</label>
+  <input class="form-control" [value]="model.getProduct(1)?.name || 'None'" />
+</div>
+
+<div [ngClass]="getClasses()" [textContent]="`Name: ${model.getProduct(1)?.name || 'None'}`"></div>
+
+<div [ngClass]="getClasses()">
+  Name: {{model.getProduct(1)?.name || 'None'}}
+</div> -->
+// ------------------------------------------------------------------------
+<!-- //Primera directiva -->
+<!-- <div class="text-black m-2">
+  <div [class]="getClasses(1)">
+    The first product is: {{model.getProduct(1)?.name || 'None'}}
+  </div>
+
+  <div class="text-black m-2">
+    <div [class]="getClasses(2)">
+      The first product is: {{model.getProduct(2)?.name || 'None'}}
+    </div> -->
+
+// ------------------------------------------------------------------------
+<!-- //Segunda directiva -->
+<div class="text-black m-2">
+  <div [class]="getClasses(1)">
+    The first product is: {{model.getProduct(1)?.name || 'None'}}
+  </div>
+  <div class="p-2" [class.bg-success]="model.getProduct(2)?.price < 50"
+    [class.bg-info]="model.getProduct(2)?.price >= 50">
+    > The second product is: {{model.getProduct(2)?.name || 'None'}}
+
+  </div>
+</div>
+
+// ------------------------------------------------------------------------
+<!-- //Tercera directiva -->
+<div class="p-2" [ngClass]="{'bg-success': model.getProduct(3)?.price < 50,
+                'bg-info': model.getProduct(3)?.price >= 50 }">
+  > The third product is: {{model.getProduct(3)?.name || 'None'}}
+</div>
+
+
+//--------------------------------------------------------------------------
+<!-- DIRECTIVAS PARA LOS ESTILOS -->
+<!-- Primera directiva: Le pasamos una variable al fontsize en la cual va definida el nº con los pixels -->
+
+<div class="p2 bg-warning">
+  the <span [style.fontsize]="fontSizeWhithUnits">First</span> product is {{model.getProduct(1)?.name}}
+</div>
+
+<!-- Segunda directiva: Ahora utilizamos fontsize.px, por lo que ya estamos haciendo referencia a los px.
+  Solo habra que pasarle una variable numerica -->
+<div class="p2 bg-warning">
+  the <span [style.fontsize.px]="fontSizeWithoutUnits">First</span> product is {{model.getProduct(1)?.name}}
+</div>
+
+<!-- Tercera directiva: Ahora utilizamos [ngStyle] para poder acceder a la coleccion de estilos.-->
+<div class="p2 bg-warning">
+  the <span [ngStyle]="getStyles(1)">First</span> product is {{model.getProduct(1)?.name}}
+</div>

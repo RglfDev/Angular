@@ -1,0 +1,32 @@
+<!-- Interfaz para el filtro de busqueda y seleccion-->
+<div class="filter-container p-3 rounded shadow-sm mb-4">
+  <div class="row align-items-end g-3">
+    <!-- Mediante el input recogemos el valor del filtro de búsqueda -->
+    <div class="col-md-4">
+      <label class="form-label fw-bold text-white">Buscar Producto:</label>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Ej: Papelera, zapatillas..."
+        [(ngModel)]="search"
+        (ngModelChange)="emitFilters()"
+      />
+    </div>
+
+    <!-- Mediante este select filtramos por el tipo de especie -->
+    <div class="col-md-3">
+      <label class="form-label fw-bold text-white">Filtrar por Categoria:</label>
+      <select class="form-select" [(ngModel)]="type" (ngModelChange)="emitFilters()">
+        <option [ngValue]="null">Todas las categorias</option>
+        <option *ngFor="let cat of catModel.getCategories()" [ngValue]="cat.id">
+          {{ cat.name }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Botón para limpiar los filtros -->
+    <div class="col-md-2">
+      <button class="btn btn-outline-light w-100" (click)="clearFilters()">Reset</button>
+    </div>
+  </div>
+</div>

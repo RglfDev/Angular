@@ -1,0 +1,1 @@
+ng new trenesapp --routing false --style css --skip-git --skip-tests

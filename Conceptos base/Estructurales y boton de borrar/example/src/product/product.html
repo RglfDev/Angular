@@ -1,0 +1,242 @@
+<div class="container-fluid">
+<div class="row p-2">
+<div class="col-6">
+<form novalidate #form="ngForm" (ngSubmit)="submitForm(form)">
+<div class="bg-danger text-white p-2 mb-2"
+             *ngIf="formSubmitted && form.invalid">
+          There are problems with the form
+<ul>
+<li *ngFor="let error of getFormValidationMessages(form)">
+              {{error}}
+</li>
+</ul>
+</div>
+<div class="form-group">
+<label>Product Name</label>
+<input class="form-control"
+                 name="name"
+                 [(ngModel)]="newProduct.name"
+                 #name="ngModel"
+                 required
+                 minlength="5"
+                 pattern="^[A-Za-z ]+$" />
+</div>
+<div class="form-group">
+<label>Category</label>
+<input class="form-control" name="category"
+                 [(ngModel)]="newProduct.category" required />
+</div>
+ 
+        <div class="form-group">
+<label>Price</label>
+<input class="form-control" name="price"
+                 [(ngModel)]="newProduct.price" required type="number" />
+</div>
+ 
+        <button class="btn btn-primary mt-2" type="submit"
+                [disabled]="formSubmitted && form.invalid"
+                [class.btn-secondary]="formSubmitted && form.invalid">
+          Create
+</button>
+</form>
+</div>
+<div class="col">
+<!--<div class="form-check m-2">
+<input type="checkbox" class="form-check-input" [(ngModel)]="showTable" />
+<label class="form-check-label">Show Table</label>
+</div>-->
+<!--<table *paIf="showTable" class="table table-bordered table-striped">-->
+<table class="table table-bordered table-striped">
+<thead>
+<tr><th></th><th>Name</th><th>Category</th><th>Price</th><th></th></tr>
+</thead>
+<tbody>
+<tr *ngFor="let item of getProducts(); let i=index; let odd=odd; let even=even">
+<td>{{i+1}}</td>
+<td [class.bg-info]="odd" [class.bg-warning]="even">{{item.name}}</td>
+<td>{{item.category}}</td>
+<td>{{item.price}}</td>
+<td><button class="btn btn-danger" (click)="deleteProduct(item.id)">Delete</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+ 
+ 
+ 
+ 
+ 
+ 
+<!--
+ 
+  VERSION DEL DIA 5 DE FEBRERO
+ 
+<div class="p-2">
+<div>
+<input type="checkbox" class="form-check-input" [(ngModel)]="showTable" />
+<label class="form-check-label">Show table</label>
+</div>
+ 
+    <table *paIf="showTable" class="table table-bordered table-striped">
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+<th>Category</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr *paFor="let item of getProducts(); let i = index; let odd = odd; let even = even">
+<td>{{i + 1}}</td>
+<td [class.bg-info]="odd" [class.bg-warning]="even">{{item.name}}</td>
+<td>{{item.category}}</td>
+<td>${{item.price}}</td>
+</tr>-->
+<!-- <tr *ngFor="let item of getProducts(); let i = index"
+    [pa-attr]="getProducts().length < 6 ? 'table-success' : 'table-warning'" [pa-product]="item"
+    (pa-category)="newProduct.category = $event">
+<td>{{i + 1}}</td>
+<td>{{item.name}}</td>
+<td>
+        {{item.category}}
+</td>
+<td>${{item.price}}</td>
+</tr> -->
+<!--</tbody>
+</table>
+ 
+ 
+</div>-->
+<!--<div class="text-white m-2">
+<div class="bg-info p-2">
+        There are {{getProductCount()}} products.
+</div> -->
+<!-- Este microtemplate lo que hace es mostrar el contenido solo si la condicion es verdadera -->
+<!-- <div *ngIf="getProductCount() > 4" class="bg-info p-2">
+        There are more than 4 products in the model
+</div> -->
+<!-- Este microtemplate lo que hace es mostrar el contenido solo si la condicion es verdadera -->
+<!-- <div *ngIf="getProductByPosition(0)?.name === 'Kayak'" class="bg-info p-2">
+        The first product is a Kayak, un caso de if tradicion con ANGULAR
+</div> -->
+<!-- Microtemplate ngSwitch, se maneja un Switch case de js -->
+<!-- <div class="bg-info p-2 mt-1" [ngSwitch]="getProductCount()">
+<span *ngSwitchCase="2">There are two products</span>
+<span *ngSwitchCase="5">There are five products, EJEMPLO SWITCH CASE</span>
+ 
+        <span *ngSwitchDefault>There is the default</span>
+ 
+    </div> -->
+<!-- Microtemplate ngTemplateOutlet, se usa para renderizar
+     plantillas HTML definidas en otro lugar, son tipos de componentes definidos -->
+<!-- <ng-template [ngTemplateOutlet]="titleTemplate" [ngTemplateOutletContext]="{title: 'Header'}"></ng-template>
+<div class="bg-warning p-2">
+        There are {{getProductCount()}} products.
+</div>
+<ng-template [ngTemplateOutlet]="titleTemplate" [ngTemplateOutletContext]="{title: 'Footer'}"></ng-template> -->
+<!-- NUEVA TABLA CON LAS MISMAS CARACTERISTICAS, desde aqui se usa otra logica
+<div class="bg-info text-white">
+        Selected Product: {{selectedProduct ?? 'None'}}
+</div>
+</div>-->
+<!-- <div class="container-fluid">
+<div class="row p-2">
+<div class="col-6">
+<form novalidate #form="ngForm" (ngSubmit)="submitForm(form)">
+<div class="bg-danger text-white p-2 mb-2" *ngIf="formSubmited && form.invalid">
+                    There are problems with the form
+<ul>
+<li *ngFor="let error of getFormValidationMessages(form)">{{error}}</li>
+</ul>
+</div>
+<div class="form-group">
+<label>Product Name</label>
+<input class="form-control" name="name" placeholder="Enter product name"
+                        [(ngModel)]="newProduct.name" #name="ngModel" required minlength="5" pattern="^[A-Za-z ]+$" />
+<ul class="text-danger list-unstyled mt-1" *ngIf="(formSubmited || name.dirty) && name.invalid">
+<li *ngFor="let error of getValidationMessages(name)">{{error}}</li>
+</ul>
+</div>
+<div class="form-group">
+<label>Product Category</label>
+<input class="form-control" name="category" placeholder="Enter product category"
+                        [(ngModel)]="newProduct.category" #category="ngModel" required minlength="5"
+                        pattern="^[A-Za-z ]+$" />
+<ul class="text-danger list-unstyled mt-1"
+                        *ngIf="(formSubmited || category.dirty) && category.invalid">
+<li *ngFor="let error of getValidationMessages(category)">{{error}}</li>
+</ul>
+</div>
+<div class="form-group">
+<label>Product Price</label>
+<input class="form-control" name="price" placeholder="Enter product price"
+                        [(ngModel)]="newProduct.price" #price="ngModel" required pattern="^[0-9]+(\.[0-9]{1,2})?$" />
+<ul class="text-danger list-unstyled mt-1" *ngIf="(formSubmited || price.dirty) && price.invalid">
+<li *ngFor="let error of getValidationMessages(price)">{{error}}</li>
+</ul>
+</div>
+<button class="btn btn-primary" type="submit" [disabled]="formSubmited && form.invalid"
+                    [class.btn-secondary]="formSubmited && form.invalid">
+                    Add Product
+</button>
+</form>
+</div>
+<div class="col-6">
+<div class="form-group bg-info text-white p-2">
+<label>Name:</label>
+<input class="bg-primary text-white form-control" [(paModel)]="newProduct.name" />
+</div>
+<table class="table table-bordered table-striped">
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+<th>Category</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr *ngFor="let item of getProducts(); let i = index"
+                        [pa-attr]="getProducts().length < 6 ? 'table-success' : 'table-warning' ">
+<td>{{i + 1}}</td>
+<td pa-attr>{{item.name}}</td>
+<td [pa-product]="item" (pa-category)="newProduct.category = $event"
+                            [pa-attr]="item.category === `Soccer` ? 'table-info' : 'null' ">{{item.category}}</td>
+<td [pa-attr]="'table-info'">${{item.price}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div> -->
+<!--
+---------DIRECTIVAS BASICAS O AUTOIMPLEMENTADAS EN ANGULAR
+NGCLASS(ngClass): ->  ASIGNA CLASES A ELEMENTOS HTML
+NGSTYLE(ngStyle): -> ASIGNA ESTILOS A ELEMENTOS HTML
+NGIF(ngIf): -> RENDERIZA O NO UN ELEMENTO HTML SEGUN UNA CONDICION(BOOLEAN O EXPRESION)
+NGSWITCH(ngSwitch): -> RENDERIZA ELEMENTOS HTML SEGUN EL VALOR DE UNA EXPRESION(UNA ELECCION ENTRE BLOQUES)
+NGFOR(ngFor): -> RENDERIZA LISTAS DE ELEMENTOS HTML A PARTIR DE COLECCIONES DE DATOS DE UN ARRAY
+----variables del ngFor:
+_____index: es para saber la posicion del elemento en el array
+_____odd: esto es para saber si el elemento es impar
+   even: esto es para saber si el elemento es par
+   first: esto es para saber si el elemento es el primero
+   last:  esto es para saber si el elemento es el ultimo
+   count: esto es para saber la cantidad total de elementos en el array
+NGTEMPLATEOUTLET(ngTemplateOutlet): -> RENDERIZA PLANTILLAS HTML DEFINIDAS EN OTRO LUGAR, REPITE BLOQUES DE CONTENIDO
+ 
+ 
+LOS MICROTEMPLATES DE ANGULAR COMIENZAN CON "ng" EN MINUSCULAS, Y SE USAN COMO ATRIBUTOS EN LOS ELEMENTOS HTML PARA APLICARLES LAS DIRECTIVAS CORRESPONDIENTES.
+ 
+-------TRES MANERAS DE MANEJAR UN CLASS EN UN HTML:
+<div [class]="expr" evalua la expresion y asigna el resultado como valor de la clase, para remplazar el html>
+<div>[classs.myClass]="expr" evalua la expresion y si es true agrega la clase myClass al html, si es false la quita>
+<div[ngclass]="map">: adjudica multiples clases a un elemento html a partir de un mapa de clases y valores booleanos
+ 
+ 
+ 
+ 
+-->

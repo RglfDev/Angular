@@ -1,0 +1,59 @@
+.container {
+ max-width: 700px;
+ margin: auto;
+ padding: 20px;
+ font-family: Arial, sans-serif;
+}
+ 
+h1, h2 {
+ text-align: center;
+}
+ 
+label {
+ display: block;
+ margin-top: 15px;
+}
+ 
+input {
+ width: 100%;
+ padding: 8px;
+ margin-top: 5px;
+}
+ 
+.invitado {
+ border: 1px solid #ccc;
+ padding: 15px;
+ margin-top: 15px;
+ border-radius: 5px;
+}
+ 
+.error {
+ color: red;
+ font-size: 13px;
+}
+ 
+button {
+ margin-top: 10px;
+ padding: 8px 15px;
+ cursor: pointer;
+}
+ 
+.btn-add {
+ background: #2196f3;
+ color: white;
+ border: none;
+}
+ 
+.btn-delete {
+ background: #f44336;
+ color: white;
+ border: none;
+}
+ 
+.btn-submit {
+ background: #4caf50;
+ color: white;
+ border: none;
+ width: 100%;
+}
+ 

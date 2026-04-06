@@ -1,0 +1,176 @@
+<div class="container">
+  <div class="card shadow">
+    <div class="card-header text-center">
+      <h2 class="mb-0"> Registro de Actividad Criminal</h2>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="formAlien" (ngSubmit)="submitForm()">
+
+        <div formGroupName="generales" class="mb-4 p-3 border rounded">
+          <h4 class="text-secondary border-bottom pb-2 mb-3">Datos Generales</h4>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-bold">Nombre</label>
+              <input type="text" class="form-control" formControlName="nombre"
+                [class.is-invalid]="formAlien.get('generales.nombre')?.invalid && formAlien.get('generales.nombre')?.touched">
+              <div class="invalid-feedback">
+                El nombre del ser obligatorio (mínimo 3 caracteres).
+              </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label fw-bold">Planeta</label>
+              <select class="form-select" formControlName="planeta"
+                [class.is-invalid]="formAlien.get('generales.planeta')?.invalid && formAlien.get('generales.planeta')?.touched">
+                <option value="">Seleccionar...</option>
+                <option value="Mandalore">Mandalore</option>
+                <option value="Courscant">Courscant</option>
+                <option value="Tatooine">Tatooine</option>
+              </select>
+              <div class="invalid-feedback">Selecciona un planeta.</div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label fw-bold">Edad</label>
+              <input type="number" class="form-control" formControlName="edad"
+                [class.is-invalid]="formAlien.get('generales.edad')?.invalid && formAlien.get('generales.edad')?.touched">
+              <div class="invalid-feedback">Edad no valida (mín. 1).</div>
+            </div>
+          </div>
+        </div>
+
+        <div formGroupName="tipo" class="mb-4 p-3 border rounded shadow-sm">
+          <h4 class="text-secondary border-bottom pb-2 mb-3">Naturaleza Biológica</h4>
+          <div class="row align-items-start">
+            <div class="col-md-4 mb-3">
+              <label class="form-label fw-bold">Tipo Biológico</label>
+              <select class="form-select border-primary" formControlName="tipoBiologico"
+                [class.is-invalid]="formAlien.get('tipo.tipoBiologico')?.invalid && formAlien.get('tipo.tipoBiologico')?.touched">
+                <option value="">-- Seleccionar --</option>
+                <option value="organico">Orgánico</option>
+                <option value="sintetico">Sintético</option>
+                <option value="hibrido">Híbrido</option>
+              </select>
+              <div class="invalid-feedback">La naturaleza es obligatoria.</div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Fuente de Energía</label>
+              <input type="text" class="form-control" formControlName="fuenteEnergia"
+                placeholder="Solo sintéticos"
+                [attr.disabled]="formAlien.get('tipo.fuenteEnergia')?.disabled ? true : null">
+              <small class="text-muted" *ngIf="formAlien.get('tipo.fuenteEnergia')?.disabled">Bloqueado para sintéticos</small>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Sistema Respiratorio</label>
+              <input type="text" class="form-control" formControlName="respiratorio"
+                placeholder="Solo orgánicos"
+                [attr.disabled]="formAlien.get('tipo.respiratorio')?.disabled ? true : null">
+              <small class="text-muted" *ngIf="formAlien.get('tipo.respiratorio')?.disabled">Bloqueado para biológicos</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-4 p-3 border rounded">
+          <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+            <h4 class="text-secondary mb-0">Habilidades Especiales</h4>
+            <button type="button" class="btn btn-success btn-sm"
+              [disabled]="ultimaHabilidadInvalida" (click)="agregarHabilidad()">
+              + Añadir Habilidad
+            </button>
+          </div>
+
+          <div formArrayName="habilidades">
+            <div *ngFor="let habilidad of habilidades.controls; let i=index" [formGroupName]="i"
+              class="row g-2 mb-3 p-2 rounded shadow-sm border align-items-center">
+              
+              <div class="col-md-4">
+                <input type="text" class="form-control form-control-sm" formControlName="nombreHabilidad" 
+                  placeholder="Nombre"
+                  [class.is-invalid]="habilidad.get('nombreHabilidad')?.invalid && habilidad.get('nombreHabilidad')?.touched">
+              </div>
+
+              <div class="col-md-2">
+                <input type="number" class="form-control form-control-sm" formControlName="nivel" 
+                  placeholder="Nivel 1-10"
+                  [class.is-invalid]="habilidad.get('nivel')?.invalid && habilidad.get('nivel')?.touched">
+              </div>
+
+              <div class="col-md-4">
+                <select class="form-select form-select-sm" formControlName="categoria"
+                  [class.is-invalid]="habilidad.get('categoria')?.invalid && habilidad.get('categoria')?.touched">
+                  <option value="">Categoría...</option>
+                  <option value="Jedi">Jedi</option>
+                  <option value="Soldado">Soldado Rebelde</option>
+                  <option value="Cazarrecompensas">Cazarrecompensas</option>
+                  <option value="Ingeniero">Criminal</option>
+                  <option value="Protocolo">Espía</option>
+                  <option value="Piloto">Piloto</option>
+                </select>
+              </div>
+
+              <div class="col-md-2 text-end">
+                <button type="button" class="btn btn-outline-danger btn-sm" (click)="eliminarHabilidad(i)">Borrar</button>
+              </div>
+              
+              <div class="col-12 mt-0" *ngIf="habilidad.invalid && habilidad.touched">
+                <small class="text-danger" style="font-size: 0.75rem;">Revisa los campos de esta habilidad.</small>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="habilidades.length === 0" class="text-center py-2 text-muted">
+            Se requiere mínimo una habilidad.
+          </div>
+        </div>
+
+        <div formGroupName="info" class="mb-4 p-3 border rounded shadow-sm">
+          <h4 class="text-secondary border-bottom pb-2 mb-3">Tolerancia Ambiental</h4>
+          <div class="row">
+            <div class="col-md-4 mb-3 text-center">
+              <label class="form-label d-block">Radiación (1-100)</label>
+              <input type="range" class="form-range" min="1" max="100" formControlName="radiacion">
+              <span class="badge bg-info text-dark">{{ formAlien.get('info.radiacion')?.value || 0 }} RAD</span>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Temperatura Ideal (°C)</label>
+              <input type="number" class="form-control" formControlName="temperatura"
+                [class.is-invalid]="formAlien.get('info.temperatura')?.invalid && formAlien.get('info.temperatura')?.touched">
+              <div class="invalid-feedback">Rango: -273 a 1000°C.</div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label d-block text-center">¿Gravedad Terrestre?</label>
+              <div class="d-flex justify-content-center">
+                <div class="btn-group" role="group">
+                  <input type="radio" class="btn-check" [value]="true" formControlName="gravedad" id="gravSi" autocomplete="off">
+                  <label class="btn btn-outline-primary" for="gravSi">Sí</label>
+                  
+                  <input type="radio" class="btn-check" [value]="false" formControlName="gravedad" id="gravNo" autocomplete="off">
+                  <label class="btn btn-outline-primary" for="gravNo">No</label>
+                </div>
+              </div>
+              <div class="text-center mt-2">
+                <small class="text-danger" *ngIf="formAlien.get('info.gravedad')?.invalid && formAlien.get('info.gravedad')?.touched">
+                  Selecciona una opción.
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-primary btn-lg shadow" [disabled]="formAlien.invalid">
+            Enviar registro al archivo imperial
+          </button>
+          <small class="text-center text-muted" *ngIf="formAlien.invalid">
+            * El botón se activará cuando el formulario sea válido.
+          </small>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

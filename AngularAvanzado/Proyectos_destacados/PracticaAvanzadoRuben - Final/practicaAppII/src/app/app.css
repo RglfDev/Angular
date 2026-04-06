@@ -1,0 +1,19 @@
+/* Esto va en tu styles.css (el global) */
+
+html, body, app-root, .container-fluid {
+    background-color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh !important;
+}
+
+/* Si Bootstrap ha metido un color por defecto en las filas o columnas */
+.row, .col-8, .col-4, div {
+    background-color: transparent !important;
+}
+
+h1 {
+    color: #38bdf8 !important;
+    text-align: center;
+    padding: 40px 0;
+}

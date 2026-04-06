@@ -1,0 +1,128 @@
+/* 1. Contenedor principal: Ocupa todo el ancho disponible */
+.table-responsive {
+    width: 100% !important;
+    background-color: #1e293b !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    overflow: hidden;
+    display: block;
+}
+
+/* 2. La tabla: Forzamos el ancho al 100% apuntando a la etiqueta directamente */
+table {
+    width: 100% !important;
+    border-collapse: collapse;
+    background-color: transparent !important;
+    margin-bottom: 0 !important;
+    color: #f1f5f9 !important;
+}
+
+/* 3. Cabecera: Apuntamos a thead.table-dark */
+thead.table-dark {
+    background-color: #0f172a !important;
+}
+
+thead.table-dark th {
+    color: #38bdf8 !important;
+    border-bottom: 2px solid rgba(56, 189, 248, 0.2) !important;
+    padding: 20px 15px !important;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background-color: #0f172a !important;
+}
+
+/* 4. Filas del cuerpo */
+tbody tr {
+    background-color: transparent !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    transition: background 0.3s ease;
+}
+
+tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* 5. Celdas: Estilos generales */
+td {
+    padding: 15px !important;
+    color: #cbd5e0 !important;
+    vertical-align: middle;
+}
+
+/* Clases específicas dentro de las celdas */
+td.fw-bold {
+    color: #94a3b8 !important; /* ID */
+}
+
+td.fw-semibold {
+    color: #f8fafc !important; /* Title */
+}
+
+/* 6. Botones de acción (Delete/Edit) */
+.btn-outline-danger, .btn-outline-warning {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-outline-warning {
+    color: #fbbf24 !important;
+    border-color: rgba(251, 191, 36, 0.3) !important;
+}
+
+.btn-outline-warning:hover {
+    background-color: #fbbf24 !important;
+    color: #000 !important;
+}
+
+/* 7. Botón Principal "Create Course" */
+.btn-primary.btn-lg {
+    background-color: #38bdf8 !important;
+    border: none !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4) !important;
+    font-weight: 700 !important;
+}
+
+.btn-primary.btn-lg:hover {
+    background-color: #7dd3fc !important;
+}
+
+/* Ajuste para las utilidades de texto de Bootstrap */
+.text-center {
+    text-align: center !important;
+}
+
+.bg-transparent {
+    background-color: transparent !important;
+}
+
+/* Sección donde vive el botón */
+.table-action-area {
+    background-color: #0f172a !important;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Ajuste al contenedor principal para que el botón no se vea separado */
+.table-responsive {
+    width: 100% !important;
+    background-color: #1e293b !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; 
+}
+
+/* El botón Cyan que resalta sobre el Slate */
+.btn-primary.btn-lg {
+    background-color: #38bdf8 !important;
+    border: none !important;
+    color: #0f172a !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3) !important;
+}

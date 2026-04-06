@@ -1,0 +1,74 @@
+<div class="card shadow-sm mt-5 ">
+  <div class="card-header bg-dark text-white">
+    <h5 class="mb-0">Gestión de Datos</h5>
+  </div>
+  
+  <div class="card-body">
+    <form [formGroup]="trainForm" (ngSubmit)="submit()" class="row g-3">
+      
+      <!-- Nombre del Tren -->
+      <div class="col-12">
+        <label class="form-label fw-bold">Nombre del Tren</label>
+  
+        <input type="text" 
+         class="form-control" 
+         formControlName="name" 
+         placeholder="Ej: Ave"
+         [class.is-invalid]="trainForm.get('name')?.invalid && trainForm.get('name')?.touched">
+
+        <div class="invalid-feedback">
+          <span *ngIf="trainForm.get('name')?.hasError('required')">El nombre es obligatorio.</span>
+          <span *ngIf="trainForm.get('name')?.hasError('minlength')">Mínimo 3 caracteres.</span>
+        </div>
+      </div>
+
+      <!-- Destino -->
+      <div class="col-12">
+        <label class="form-label fw-bold">Destino</label>
+        <input type="text" 
+         class="form-control" 
+         formControlName="destination" 
+         placeholder="Ej: Madrid"
+         [class.is-invalid]="trainForm.get('destination')?.invalid && trainForm.get('destination')?.touched">
+  
+        <div class="invalid-feedback">
+          <span *ngIf="trainForm.get('destination')?.hasError('required')">
+            El destino es obligatorio.
+          </span>
+          <span *ngIf="trainForm.get('destination')?.hasError('minlength')">
+            El destino debe tener al menos 3 caracteres.
+          </span>
+        </div>
+      </div>
+
+      <!-- Horario de Salida -->
+      <div class="col-12">
+        <label class="form-label fw-bold">Horario de Salida</label>
+        <input type="datetime-local" 
+         class="form-control" 
+         formControlName="departure"
+         [class.is-invalid]="trainForm.get('departure')?.invalid && trainForm.get('departure')?.touched">
+  
+        <div class="invalid-feedback">
+          <span *ngIf="trainForm.get('departure')?.hasError('required')">
+            Debes seleccionar una fecha y hora de salida.
+          </span>
+          <span *ngIf="trainForm.get('departure')?.hasError('pastDate')">
+            El horario de salida debe ser en el futuro.
+          </span>
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+        <button type="button" class="btn btn-outline-secondary" (click)="resetForm()">
+          Cancelar / Limpiar
+        </button>
+        <button type="submit" class="btn btn-success px-4" [disabled]="trainForm.invalid">
+          <i class="bi bi-save me-1"></i> 
+          {{ editing ? 'Actualizar Tren' : 'Guardar Nuevo Tren' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

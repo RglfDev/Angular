@@ -1,0 +1,58 @@
+.btn-regar {
+  background-color: #0077b6;
+  border: none;
+  color: white;
+}
+
+.btn-regar:hover {
+  background-color: #023e8a;
+  color: white;
+}
+
+.btn-editar {
+  background-color: #f4a261;
+  border: none;
+  color: white;
+}
+
+.btn-editar:hover {
+  background-color: #e76f51;
+  color: white;
+}
+
+.btn-eliminar {
+  background-color: #e63946;
+  border: none;
+  color: white;
+}
+
+.btn-eliminar:hover {
+  background-color: #9d0208;
+  color: white;
+}
+
+.btn-regar-todas {
+  background-color: #2d6a4f;
+  border: none;
+  color: white;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn-regar-todas:hover {
+  background-color: #1b4332;
+  color: white;
+}
+
+.btn-hoja {
+  background-color: #2d6a4f;
+  border: none;
+  color: white;
+  border-radius: 50% 0 50% 0;
+  padding: 8px 20px;
+}
+
+.btn-hoja:hover {
+  background-color: #1b4332;
+  color: white;
+}

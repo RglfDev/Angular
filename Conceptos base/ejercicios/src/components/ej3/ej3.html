@@ -1,0 +1,12 @@
+<div class="contador">
+    <input
+    type="text"
+    placeholder="Buscar jugador..."
+    [(ngModel)]="filtro"
+    />
+    <ul>
+        <li *ngFor="let item of elementosFiltrados">{{ item }}</li>
+    </ul>
+
+    <p *ngIf="elementosFiltrados.length === 0">No se encontraron jugadores.</p>
+</div>

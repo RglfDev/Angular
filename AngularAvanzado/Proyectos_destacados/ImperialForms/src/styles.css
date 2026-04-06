@@ -1,0 +1,95 @@
+/* --- 1. FUENTE --- */
+@font-face {
+  font-family: 'MiFuenteImperial';
+  src: url('./assets/fonts/Starjedi.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 2. FONDO TOTAL (ELIMINA EL BLANCO) --- */
+html, body, app-root {
+    background-color: #050505 !important;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    min-height: 100vh;
+    display: block; /* Importante para app-root */
+}
+
+body {
+    background-image: 
+        linear-gradient(rgba(192, 57, 43, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192, 57, 43, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
+    color: #d0d0d0;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+
+/* --- 3. TÍTULO HOLOGRÁFICO: BLANCO CON PULSO AZUL --- */
+.imperial-title {
+    font-family: 'MiFuenteImperial', sans-serif !important;
+    color: #ffffff; /* Texto en blanco puro */
+    text-transform: lowercase; 
+    letter-spacing: 5px;
+    padding: 2.5rem 0;
+    margin: 0;
+    text-align: center;
+    position: relative;
+    display: block;
+    
+    /* Sombreado azul holograma inicial (varias capas para dar volumen) */
+    text-shadow: 
+        0 0 10px rgba(0, 210, 255, 0.7), 
+        0 0 20px rgba(0, 210, 255, 0.4),
+        0 0 40px rgba(0, 210, 255, 0.2);
+
+    /* Animación de pulso de energía azul cada 3 segundos */
+    animation: pulso-holograma 3s ease-in-out infinite;
+}
+
+@keyframes pulso-holograma {
+    /* Estado base: holograma estable */
+    0%, 90% { 
+        filter: brightness(1);
+        text-shadow: 
+            0 0 10px rgba(0, 210, 255, 0.8), 
+            0 0 20px rgba(0, 210, 255, 0.5);
+        opacity: 0.95;
+    }
+
+    /* El pulso de energía (destello azul) */
+    95% { 
+        filter: brightness(1.5) contrast(1.2);
+        opacity: 1;
+        /* El sombreado crece y se vuelve más intenso */
+        text-shadow: 
+            0 0 15px rgba(0, 210, 255, 1), 
+            0 0 30px rgba(0, 210, 255, 0.8),
+            0 0 60px rgba(0, 210, 255, 0.6);
+    }
+
+    /* Regreso a la normalidad */
+    100% { 
+        filter: brightness(1);
+        opacity: 0.95;
+    }
+}
+/* --- 4. SCANLINE --- */
+/* .scanline {
+    width: 100%;
+    height: 3px;
+    position: absolute;
+    background: rgba(255, 0, 0, 0.2); 
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+    animation: scan 8s linear infinite;
+    z-index: 10;
+    pointer-events: none; /* Para que no bloquee los clics 
+} */
+
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}

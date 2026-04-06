@@ -1,0 +1,19 @@
+.container-fluid {
+    background: transparent !important;
+}
+
+/* Hacemos que las tarjetas dejen pasar el fondo */
+.card {
+    background-color: rgba(255, 255, 255, 0.8) !important; /* Blanco al 80% de opacidad */
+    backdrop-filter: blur(8px); /* Efecto de cristal esmerilado */
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+}
+
+/* El body DEBE tener la ruta así para que Angular la encuentre */
+body {
+  background-image: url('assets/blancoFondo.jpg') !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}

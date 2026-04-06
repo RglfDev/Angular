@@ -1,0 +1,379 @@
+/* --- 1. IMPORTACIÓN DE FUENTES --- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+/* --- 2. CONFIGURACIÓN DEL ESPACIO PROFUNDO (FONDO TOTAL) --- */
+html, body, app-root {
+    background-color: #050505 !important;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    min-height: 100vh;
+    display: block;
+}
+
+body {
+    /* Rejilla de navegación estelar */
+    background-image: 
+        linear-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 210, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
+    color: #e0e6ed;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* --- 3. EL DATAPAD IMPERIAL (CONTENEDOR PRINCIPAL) --- */
+.card {
+    background-color: rgba(18, 20, 24, 0.9) !important;
+    backdrop-filter: blur(12px); /* Efecto cristal esmerilado */
+    border: 1px solid rgba(0, 210, 255, 0.3) !important;
+    border-left: 8px solid #c0392b !important; /* Rojo de Alerta Imperial */
+    border-radius: 0 !important;
+    
+    /* Esquinas cortadas icónicas de Star Wars */
+    clip-path: polygon(
+        0% 40px, 40px 0%, 
+        calc(100% - 40px) 0%, 100% 40px, 
+        100% calc(100% - 40px), calc(100% - 40px) 100%, 
+        40px 100%, 0% calc(100% - 40px)
+    );
+    
+    box-shadow: 0 0 50px rgba(0, 210, 255, 0.15) !important;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+    animation: flicker-in 0.6s ease-out;
+}
+
+/* Líneas de interferencia de la pantalla */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 210, 255, 0.02) 3px
+    );
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* --- 4. CABECERA Y TÍTULOS --- */
+.card-header {
+    background-color: rgba(26, 29, 35, 0.95) !important;
+    border-bottom: 2px solid rgba(0, 210, 255, 0.2) !important;
+    padding: 2rem !important;
+}
+
+.card-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #c0392b;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 2px 2px 0px #000;
+    margin: 0;
+}
+
+/* Etiquetas de los campos (Labels en Blanco) */
+.form-label {
+    font-family: 'Share Tech Mono', monospace;
+    color: #ffffff !important; /* Blanco puro para lectura clara */
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+/* Títulos de sección (H4) */
+h4.text-secondary {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffffff !important;
+    background: rgba(0, 210, 255, 0.15) !important;
+    padding: 12px 20px;
+    border-left: 4px solid #00d2ff;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* --- 5. INPUTS, SELECTS Y CONTROLES (ESTILO FÓSFORO) --- */
+.form-control, .form-select {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    border: 1px solid rgba(0, 210, 255, 0.3) !important;
+    border-radius: 0 !important;
+    color: #00d2ff !important; /* Texto azul neón */
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #00d2ff !important;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.5) !important;
+}
+
+.form-control::placeholder {
+    color: #5a6b73 !important;
+}
+
+/* --- 6. BOTONES DE ACCIÓN --- */
+.btn-primary.btn-lg {
+    background-color: #c0392b !important;
+    border: none !important;
+    border-radius: 0 !important;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    padding: 15px;
+    transition: 0.3s ease;
+}
+
+.btn-primary.btn-lg:hover:not(:disabled) {
+    background-color: #ff0000 !important;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.6) !important;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: transparent !important;
+    border: 1px solid #00d2ff !important;
+    color: #00d2ff !important;
+    border-radius: 0 !important;
+}
+
+.btn-success:hover {
+    background-color: #00d2ff !important;
+    color: #000 !important;
+}
+
+/* --- 7. RADIOS Y RANGOS --- */
+.btn-outline-primary {
+    border-color: rgba(0, 210, 255, 0.4) !important;
+    color: #ffffff !important;
+    border-radius: 0 !important;
+}
+
+.btn-check:checked + .btn-outline-primary {
+    background-color: #c0392b !important;
+    border-color: #c0392b !important;
+    box-shadow: 0 0 15px rgba(192, 57, 43, 0.5);
+}
+
+.form-range::-webkit-slider-thumb {
+    background: #c0392b;
+    border-radius: 0;
+}
+
+.badge.bg-info {
+    background-color: #00d2ff !important;
+    color: #000 !important;
+    font-weight: bold;
+}
+
+/* --- 8. ANIMACIONES Y EFECTOS FINALES --- */
+@keyframes flicker-in {
+    0% { opacity: 0; transform: scaleY(0.005); }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; transform: scaleY(1); }
+}
+
+/* El láser de escaneo que recorre la tablet */
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: rgba(0, 210, 255, 0.6);
+    box-shadow: 0 0 15px #00d2ff;
+    animation: scan-tablet 4s linear infinite;
+    pointer-events: none;
+    z-index: 20;
+}
+
+@keyframes scan-tablet {
+    0% { top: 0%; }
+    100% { top: 100%; }
+}
+
+/* Feedback de error */
+.invalid-feedback, .text-danger {
+    color: #ff3333 !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+
+/**
+
+ --- IMPORTACIÓN DE FUENTES SEGURAS (GOOGLE FONTS) ---
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+body {
+    background-color: #050505;
+    background-image: 
+        linear-gradient(rgba(0, 210, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 210, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: #b0b0b0;
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+}
+
+Contenedor Principal (Consola de Mando) 
+.card {
+    background-color: #121418;
+    border: 2px solid #3a3f47;
+    border-left: 8px solid #c0392b;
+    border-radius: 0; 
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+    margin-top: 2rem;
+}
+
+.card-header {
+    background-color: #1a1d23 !important;
+    border-bottom: 2px solid #3a3f47;
+    padding: 1.5rem;
+}
+
+.card-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #c0392b;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-weight: 700;
+    margin-bottom: 0;
+    text-shadow: 2px 2px 0px #000;
+}
+
+Secciones (Módulos de Datos) 
+.section, .mb-4.p-3 {
+    background: #0d0f12 !important;
+    border: 1px solid #2d323a !important;
+    border-radius: 0 !important;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+h4.text-secondary {
+    font-family: 'Orbitron', sans-serif;
+    color: #00d2ff !important;  Azul cian de pantallas holográficas 
+    background: #1a1d23;
+    display: inline-block;
+    padding: 5px 15px;
+    font-size: 0.85rem;
+    border-right: 1px solid #2d323a;
+    border-bottom: 1px solid #2d323a;
+    text-transform: uppercase;
+}
+
+Etiquetas y Feedback 
+.form-label {
+    font-family: 'Share Tech Mono', monospace;
+    color: #6d7581;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.invalid-feedback, .text-danger {
+    font-family: 'Share Tech Mono', monospace;
+    color: #ff0000 !important;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+ Inputs (Pantalla de Entrada de Datos) 
+.form-control, .form-select {
+    background-color: #000000 !important;
+    border: 1px solid #3a3f47 !important;
+    border-radius: 0 !important;
+    color: #00d2ff !important;  Texto de fósforo azul 
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #00d2ff !important;
+    box-shadow: 0 0 12px rgba(0, 210, 255, 0.3) !important;
+    background-color: #050505 !important;
+}
+
+.form-control::placeholder {
+    color: #2d323a;
+}
+
+ Botones de Radio (Selectores de Objetivo) 
+.btn-outline-primary {
+    border-color: #3a3f47;
+    color: #6d7581;
+    border-radius: 0;
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
+}
+
+.btn-check:checked + .btn-outline-primary {
+    background-color: #c0392b;  Rojo de objetivo fijado 
+    border-color: #c0392b;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(192, 57, 43, 0.5);
+}
+
+ Botones de Acción 
+.btn-success {
+    background-color: #1a1d23;
+    border: 1px solid #00d2ff;
+    border-radius: 0;
+    color: #00d2ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    background-color: #00d2ff;
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+}
+
+.btn-primary.btn-lg {
+    background-color: #c0392b;
+    border: none;
+    border-radius: 0;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.btn-primary.btn-lg:hover:not(:disabled) {
+    background-color: #e74c3c;
+    box-shadow: 0 0 30px rgba(192, 57, 43, 0.6);
+    transform: translateY(-2px);
+}
+
+ Rango de Radiación 
+.form-range::-webkit-slider-thumb {
+    background: #c0392b;
+    border-radius: 0;
+}
+
+.badge.bg-info {
+    background-color: #0d0f12 !important;
+    border: 1px solid #00d2ff;
+    color: #00d2ff !important;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: rgba(0, 210, 255, 0.2);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+} */
+

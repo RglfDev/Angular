@@ -1,0 +1,116 @@
+
+/* --- CONTENEDOR DE LA TABLA (EL PANEL DE DATOS) --- */
+.terminal-table-container {
+    background: rgba(18, 20, 24, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 210, 255, 0.3);
+    padding: 20px;
+    margin-top: 2rem;
+    position: relative;
+    /* Esquinas cortadas estilo Datapad */
+    clip-path: polygon(
+        0% 20px, 20px 0%, 
+        calc(100% - 20px) 0%, 100% 20px, 
+        100% calc(100% - 20px), calc(100% - 20px) 100%, 
+        20px 100%, 0% calc(100% - 20px)
+    );
+    box-shadow: 0 0 40px rgba(0, 210, 255, 0.1);
+}
+
+/* --- BOTÓN "NUEVO CRIMINAL" (ESTILO ACCESO DE COMANDANTE) --- */
+.terminal-table-container > button {
+    background: transparent;
+    color: #00d2ff;
+    border: 1px solid #00d2ff;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    padding: 10px 25px;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.terminal-table-container > button:hover {
+    background: rgba(0, 210, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+    text-shadow: 0 0 5px #00d2ff;
+}
+
+/* --- ESTILO DE LA TABLA --- */
+.imperial-table-display {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Share Tech Mono', monospace;
+    color: #e0e6ed;
+}
+
+.imperial-table-display thead th {
+    text-transform: uppercase;
+    color: #00d2ff;
+    border-bottom: 2px solid #c0392b; /* Línea roja imperial */
+    padding: 15px;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.imperial-table-display tbody tr {
+    border-bottom: 1px solid rgba(0, 210, 255, 0.1);
+    transition: background 0.2s;
+}
+
+.imperial-table-display tbody tr:hover {
+    background: rgba(0, 210, 255, 0.08); /* Brillo al pasar el ratón */
+}
+
+.imperial-table-display td {
+    padding: 12px 15px;
+}
+
+/* --- CELDAS ESPECÍFICAS --- */
+.id-cell {
+    color: #c0392b; /* IDs en rojo imperial */
+    font-weight: bold;
+}
+
+.name-cell {
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+/* --- BADGE DE HABILIDADES --- */
+.skill-count {
+    background: rgba(0, 210, 255, 0.2);
+    border: 1px solid #00d2ff;
+    color: #00d2ff;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+/* --- BOTONES DE ACCIÓN (ICONOS) --- */
+.btn-outline-danger { color: #ff4444; }
+.btn-outline-warning { color: #ffcc00; }
+
+.btn-sm:hover {
+    transform: scale(1.2);
+    filter: brightness(1.5);
+}
+
+/* --- EFECTO DE LÍNEAS DE ESCANEO (OPCIONAL) --- */
+.terminal-table-container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(0, 210, 255, 0.02) 2px
+    );
+    pointer-events: none;
+}

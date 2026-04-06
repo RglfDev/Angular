@@ -1,0 +1,12 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\core",
+    "\\src\\app\\core\\form",
+    "\\src\\app\\validation"
+  ],
+  "SelectedNode": "\\src\\app\\core\\form\\form.component.css",
+  "PreviewInSolutionExplorer": false
+}

@@ -1,0 +1,9 @@
+.positive {
+    color: green;
+    transition: color 0.3s ease;
+}
+
+.negative {
+    color: red;
+    transition: color 0.3s ease;
+}

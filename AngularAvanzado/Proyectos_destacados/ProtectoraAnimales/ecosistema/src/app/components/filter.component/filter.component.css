@@ -1,0 +1,46 @@
+.filter-container {
+    /* Un azul marino profundo con transparencia */
+    background-color: rgba(10, 48, 85, 0.75) !important;
+    border: 1px solid rgba(135, 206, 250, 0.3) !important;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+
+.filter-container .form-label {
+    color: #e0f2fe !important;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+/* Inputs y Selects con toque azulado */
+.filter-container .form-control, 
+.filter-container .form-select {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #7dd3fc;
+    color: #0369a1;
+}
+
+/* El efecto de foco en azul neón */
+.filter-container .form-control:focus, 
+.filter-container .form-select:focus {
+    background-color: #ffffff;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.4) !important;
+    outline: none;
+}
+
+/* Botón "Limpiar" personalizado para que sea azulado */
+.filter-container .btn-outline-light {
+    border-color: #7dd3fc !important;
+    color: #7dd3fc !important;
+}
+
+
+.filter-container .btn-outline-light:hover {
+    background-color: #0369a1 !important;
+    color: white !important;
+    border-color: #0369a1 !important;
+}

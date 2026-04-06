@@ -1,0 +1,10 @@
+on-time {
+  color: green;
+  font-weight: bold;
+}
+ 
+.departed {
+  color: red;
+  font-style: italic;
+}
+

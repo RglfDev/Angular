@@ -1,0 +1,51 @@
+<!-- Este es el archivo de plantilla principal de la aplicación Angular, que define la estructura 
+ y el diseño de la interfaz de usuario. -->
+<div class="container-fluid mt-4 p-5">
+  <div>
+    <h1 class="mb-4 text-center border-bottom pb-3 text-primary">
+      Gestión de Animales y Plantas en el Ecosistema
+    </h1>
+    
+  </div>
+  <div class="row mb-4">
+    
+    <div class="col-lg-9">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-dark text-white">
+          <h5 class="mb-0">Listado de Especies</h5>
+        </div>
+        <div class="card-body p-0">
+          <app-species-list></app-species-list>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Gestión de Especies</h5>
+        </div>
+        <div class="card-body">
+          <app-species-form></app-species-form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Este componente necesita recibir la especie y el evento de cierre para actualizar el estado de la aplicación -->
+<div class="row mb-4 justify-content-center">
+  <div class="col-md-6"> 
+    <app-action-panel 
+      [specie]="selectedAnimal" 
+      (close)="selectedAnimal = null">
+    </app-action-panel>
+  </div>
+</div>
+
+  <div class="row">
+    <div class="col-12">
+      <app-statistics></app-statistics>
+    </div>
+  </div>
+</div>

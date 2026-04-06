@@ -1,0 +1,80 @@
+/* Contenedor principal: Panel sólido */
+.folder-container {
+    background-color: #1e293b; /* Fondo azul oscuro pizarra (Slate 800) */
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    margin-top: 25px;
+    border: none;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Título principal del detalle */
+.folder-title {
+    color: #f8fafc; /* Blanco azulado */
+    font-weight: 700;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+}
+
+.folder-title i {
+    color: #38bdf8; /* Azul cyan brillante para el icono */
+    margin-right: 12px;
+}
+
+/* El separador HR */
+hr {
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    margin: 20px 0;
+    opacity: 1;
+}
+
+/* Etiquetas (Title, Capacity, etc.) */
+.text-muted.small {
+    color: #94a3b8 !important; /* Gris claro para leer sobre oscuro */
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Los datos (El texto blanco) */
+h5.fw-bold {
+    color: #ffffff;
+    margin-top: 5px;
+}
+
+/* Cajas de información (Instructor y Descripción) */
+.bg-white.border {
+    background-color: rgba(255, 255, 255, 0.05) !important; /* Fondo sutilmente aclarado */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #f1f5f9;
+    padding: 20px !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+.bg-white.border strong {
+    color: #38bdf8; /* Resaltamos las etiquetas internas */
+}
+
+/* Botón de cierre */
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%); /* Hace el icono blanco */
+    opacity: 0.8;
+    transition: transform 0.2s;
+}
+
+.btn-close:hover {
+    transform: rotate(90deg);
+    opacity: 1;
+}
+
+/* Ocultamos la pestaña ya que no queremos efecto carpeta */
+.folder-tab {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

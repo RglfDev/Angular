@@ -1,0 +1,46 @@
+<div class="container mt-4">
+  <app-filter-components (onFilter)="updateFilters($event)"></app-filter-components>
+  <h2>Lista de Productos</h2>
+
+  <table class="table table-striped table-bordered">
+    <thead class="thead-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Cat. ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="getProducts().length === 0">
+        <td colspan="7" class="text-center text-muted py-4">No hay productos disponibles.</td>
+      </tr>
+      <tr
+        *ngFor="let product of getProducts() | filterPipe: filterText : filterType ?? 0"
+        [appRowSelected]="product"
+        (selected)="onRowSelected($event)"
+      >
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price | currency }}</td>
+        <td>{{ product.stock }}</td>
+        <td>{{ getCategoryName(product.categoryId!) }}</td>
+        <td>
+          <button class="btn btn-primary" (click)="editProduct(product.id ?? 0)">Editar</button>
+        </td>
+        <td>
+          <button class="btn btn-danger" (click)="deleteProduct(product.id ?? 0)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="btn btn-success" (click)="createProduct()">Agregar Producto</button>
+  <div>
+    <app-row-selected
+      [product]="selectedProduct"
+      (close)="selectedProduct = null"
+    ></app-row-selected>
+  </div>
+</div>

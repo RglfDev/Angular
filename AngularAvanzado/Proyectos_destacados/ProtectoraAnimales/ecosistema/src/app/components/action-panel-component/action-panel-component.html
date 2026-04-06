@@ -1,0 +1,23 @@
+<div *ngIf="specie" class="card mt-3 shadow-sm border-primary bg-light">
+    <div class="card-body d-flex align-items-center justify-content-between py-2">
+        
+        <h5 class="mb-0 me-auto">
+            Gestión de: <strong class="text-primary">{{ specie.name }}</strong>
+        </h5>
+
+        <div class="d-flex gap-2 align-items-center">
+            <button class="btn btn-sm btn-success d-flex align-items-center gap-1" (click)="increasePopulation()">
+                <i class="bi bi-plus-circle"></i> <span>Población</span>
+            </button>
+            
+            <button class="btn btn-sm btn-danger d-flex align-items-center gap-1" (click)="deleteSelected()">
+                <i class="bi bi-trash"></i> <span>Eliminar</span>
+            </button>
+
+            <div class="vr mx-2 text-secondary" style="height: 20px;"></div>
+
+            <button class="btn-close" (click)="onClose()" aria-label="Close"></button>
+        </div>
+        
+    </div>
+</div>

@@ -1,0 +1,12 @@
+<div class=""container-fluid>
+        <div class="row p-2 bg-success">
+        <div class="col-4 p-2 bg-success text-white">
+        <app-product-form (paNewProduct)="addProduct($event)"></app-product-form>
+        </div>
+        <div class="col p-2 bg-primary text-white">
+                <app-product-table [model]="model"></app-product-table>
+                <!-- <app-toggle-view>
+                </app-toggle-view> -->
+        </div>
+        </div>
+

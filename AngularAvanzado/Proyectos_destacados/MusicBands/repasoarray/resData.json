@@ -1,0 +1,77 @@
+{
+  "bands": [
+    {
+      "id": 1,
+      "name": "The Syntax Errors",
+      "originCountry": "Reino Unido",
+      "yearFormed": "2025-10",
+      "genres": [
+        "Post-Punk",
+        "Indie Rock",
+        "New Wave"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Lógica Difusa",
+      "originCountry": "Argentina",
+      "yearFormed": "2020-10",
+      "genres": [
+        "Synth-pop",
+        "Electrónica"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Midnight Protocol",
+      "originCountry": "Canadá",
+      "yearFormed": "2018-06",
+      "genres": [
+        "Dream Pop",
+        "Shoegaze"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Raíces de Silicio",
+      "originCountry": "España",
+      "yearFormed": "2022-01",
+      "genres": [
+        "Folk Metal",
+        "Progressive"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Null Pointer Experience",
+      "originCountry": "Estados Unidos",
+      "yearFormed": "2010-09",
+      "genres": [
+        "Jazz Fusion",
+        "Math Rock",
+        "Instrumental"
+      ]
+    },
+    {
+      "name": "Ska-P",
+      "originCountry": "España",
+      "yearFormed": "1995-05",
+      "genres": [
+        "Ska",
+        "Punk",
+        "Rock"
+      ],
+      "id": 6
+    },
+    {
+      "name": "Prueba",
+      "originCountry": "Marruecos",
+      "yearFormed": "2026-01",
+      "genres": [
+        "Pop",
+        "Clasica"
+      ],
+      "id": 7
+    }
+  ]
+}

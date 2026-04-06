@@ -1,0 +1,78 @@
+<!--interfaz para la tabla de especies -->
+<div class="container mt-5">
+  <app-filter (onFilter)="updateFilters($event)"></app-filter>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4">Listado de Especies</h2>
+    <span class="badge bg-primary">{{ getAnimals().length }} especies registradas</span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover table-striped align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Población</th>
+          <th>Tasa Repr.</th>
+          <th>Estado</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Aplicamos el filtro personalizado a la lista de animales -->
+        <tr *ngFor="let s of getAnimals() | filterSpecies:filterText:filterType:filterStatus"
+            [appSelectedRow]="s"
+            (selected)="onRowSelected($event)">
+          <td><small class="text-muted">#{{ s.id }}</small></td>
+          <td class="fw-bold">{{ s.name }}</td>
+          <td>
+            <!-- mediante el ngClass asignamos colores a los tipos de animales-->
+            <span class="badge rounded-pill" 
+              [ngClass]="{
+                'bg-success': s.type === 'Planta',
+                'bg-warning text-dark': s.type === 'Herbívoro',
+                'bg-danger': s.type === 'Carnívoro'
+              }">
+              {{ s.type }}
+            </span>
+          </td>
+          <td>
+            <!--Pipe personalizado para formatear la población -->
+    {{ s.population | populationFormat }}
+</td>
+          <td>{{ s.reproductionRate }}%</td>
+          <td>
+            <!-- Mostramos el estado de conservación con una pipe de color segun su estado -->
+            <span *ngIf="s.conservationStatus" 
+              class="badge border text-dark"
+              [ngStyle]="{'background-color': s.population | colorStatusPipe}">
+              {{ s.conservationStatus }}
+            </span>
+          </td>
+          <td class="text-center">
+            <!-- Botones de acción para editar y eliminar, con eventos asociados a sus corrrespondientes metodos-->
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-primary" (click)="editAnimal(s.id ?? 0)">
+                Editar
+              </button>
+              <button class="btn btn-outline-danger" (click)="deleteAnimal(s.id ?? 0)">
+                Eliminar
+              </button>
+            </div>
+          </td>
+        </tr>
+        <!-- Mensaje cuando no hay especies registradas -->
+        <tr *ngIf="getAnimals().length === 0">
+          <td colspan="7" class="text-center py-4 text-muted">
+            No hay especies registradas en el ecosistema.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- Botón para agregar una nueva especie -->
+  <button class="btn btn-success mt-3 mb-5" (click)="createAnimal()">
+    Agregar Especie 
+  </button>
+</div>

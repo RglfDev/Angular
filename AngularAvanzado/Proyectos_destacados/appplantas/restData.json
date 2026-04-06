@@ -1,0 +1,24 @@
+{
+  "plants": [
+    {
+      "id": 1,
+      "name": "Ficus Elastica",
+      "watered": true
+    },
+    {
+      "name": "Planta carnivora",
+      "watered": false,
+      "id": 2
+    },
+    {
+      "name": "Grandiosa",
+      "watered": true,
+      "id": 3
+    },
+    {
+      "name": "Pristila ",
+      "watered": false,
+      "id": 4
+    }
+  ]
+}

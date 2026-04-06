@@ -1,0 +1,16 @@
+<div *ngIf="product" class="mt-4 alert alert-success shadow-sm">
+  <div class="d-flex justify-content-between align-items-center">
+    <h4 class="mb-0"><i class="bi bi-person-check"></i> Detalle de Selección</h4>
+    <button class="btn btn-sm btn-outline-secondary" (click)="onClose()">Cerrar</button>
+  </div>
+  <hr />
+  <div class="row">
+    <div class="col-md-6"><strong>Producto:</strong> {{ product.name }}</div>
+    <div class="col-md-6"><strong>Precio:</strong> {{ product.price ?? 0 | currency }}</div>
+    <div class="col-md-6"><strong>Stock:</strong> {{ product.stock ?? 0 }}</div>
+    <div class="col-md-6"><strong>Detalles:</strong> {{ product.description }}</div>
+    <div class="col-md-6">
+      <strong>Categoria:</strong> {{ getCategoryName(product.categoryId!) }}
+    </div>
+  </div>
+</div>

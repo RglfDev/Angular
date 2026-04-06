@@ -1,0 +1,86 @@
+<div class="container mt-5 mb-5">
+
+  
+
+  <div class="table-responsive shadow rounded">
+    <table class="w-100 align-middle border">
+
+      <thead class="bg-light">
+        <tr>
+          <th class="p-3">ID</th>
+          <th class="p-3">Nombre</th>
+          <th class="p-3">Salida</th>
+          <th class="p-3">Destino</th>
+          <th class="p-3">Estado</th>
+          <th class="p-3 text-center">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let train of getTrains()" highlight="lightblue">
+
+          <td class="p-3 fw-bold">
+            {{ train.id }}
+          </td>
+
+          <td class="p-3">
+            <span class="text-uppercase">
+              {{ train.name ?? 'Sin nombre' | trainName }}
+            </span>
+          </td>
+
+          <td class="p-3">
+            <p class="mb-0">
+              Horario completo: {{ train.departure | date: 'shortTime' }}
+            </p>
+          </td>
+
+          <td class="p-3">
+            {{ train.destination }}
+          </td>
+
+          <td class="p-3">
+            <span
+              class="badge"
+              [ngClass]="{
+                'bg-success': (train.departure | trainStatus) === 'On Time',
+                'bg-secondary': (train.departure | trainStatus) === 'Departed'
+              }">
+              {{ train.departure | trainStatus }}
+            </span>
+          </td>
+
+          <td class="p-3 text-center">
+            <div showOnHover>Texto que aparece al pasar el mouse</div>
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-sm btn-outline-warning"
+                      (click)="editTrain(train.id ?? 0)">
+                Editar
+              </button>
+
+              <button class="btn btn-sm btn-outline-danger"
+                      (click)="deleteTrain(train.id ?? 0)">
+                Borrar
+              </button>
+            </div>
+          </td>
+
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <div *ngIf="getTrains().length === 0"
+       class="alert alert-info mt-4">
+    No hay trenes disponibles en el servidor actualmente.
+  </div>
+
+  <div class="mt-4">
+    <button class="btn btn-primary"
+            (click)="createTrain()">
+      Agregar Nuevo Tren
+    </button>
+  </div>
+
+</div>

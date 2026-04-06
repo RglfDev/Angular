@@ -1,0 +1,42 @@
+<div
+  class="bg-dark text-secondary px-4 py-5 text-center d-flex align-items-center"
+  style="min-height: 80vh"
+>
+  <div class="py-5 w-100">
+    <div class="mb-4">
+      <h1 class="display-1 text-white fw-bold">🎸</h1>
+    </div>
+
+    <h1 class="display-5 fw-bold text-white mb-3">BAND MANAGER PRO</h1>
+
+    <div class="col-lg-6 mx-auto">
+      <p class="fs-5 mb-4 text-light opacity-75">
+        La plataforma definitiva para la gestión de bandas musicales. Organiza tus géneros, registra
+        nuevos talentos y mantén tu base de datos al día.
+      </p>
+
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+        <button
+          type="button"
+          (click)="goToBands()"
+          class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow-lg"
+        >
+          VER TABLA DE BANDAS
+        </button>
+      </div>
+
+      <div class="mt-5 pt-4 border-top border-secondary">
+        <div class="row">
+          <div class="col">
+            <h3 class="text-white mb-0">{{ model.getBands().length }}</h3>
+            <small class="text-uppercase tracking-wider">Bandas Activas</small>
+          </div>
+          <div class="col border-start border-secondary">
+            <h3 class="text-white mb-0">v1.0</h3>
+            <small class="text-uppercase">Versión App</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

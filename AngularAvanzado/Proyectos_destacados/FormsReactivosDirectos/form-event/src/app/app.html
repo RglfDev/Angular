@@ -1,0 +1,66 @@
+<div class="container">
+  <h1>Eventos</h1>
+  <form [formGroup]="formEvento">
+    
+    <h4>Informacion del Evento</h4>
+    <div class="seccion-info"> <label>Evento:
+        <input type="text" formControlName="nombreEvento">
+      </label>
+      <div class="error" *ngIf="formEvento.get('nombreEvento')?.touched && formEvento.get('nombreEvento')?.invalid">
+        <small *ngIf="formEvento.get('nombreEvento')?.errors?.['required']">El nombre es requerido.</small>
+        <small *ngIf="formEvento.get('nombreEvento')?.errors?.['minlength']">Mínimo 5 caracteres.</small>
+      </div>
+
+      <label>Fecha del Evento:
+        <input type="date" formControlName="fechaEvento">
+      </label>
+      <div class="error" *ngIf="formEvento.get('fechaEvento')?.touched && formEvento.get('fechaEvento')?.invalid">
+        <small *ngIf="formEvento.get('fechaEvento')?.errors?.['required']">La fecha es obligatoria.</small>
+        <small *ngIf="formEvento.get('fechaEvento')?.errors?.['fechaInvalida']">Debe ser posterior a hoy.</small>
+      </div>
+
+      <label>Ubicación del Evento:
+        <input type="text" formControlName="ubicacion">
+      </label>
+      <div class="error" *ngIf="formEvento.get('ubicacion')?.touched && formEvento.get('ubicacion')?.invalid">
+        <small *ngIf="formEvento.get('ubicacion')?.errors?.['required']">La ubicación es requerida.</small>
+      </div>
+    </div> <hr> <div class="header-invitados">
+      <h4>Invitados</h4>
+      <button class="btn-add" [disabled]="ultimoInvitadoInvalido" type="button" (click)="agregarInvitado()">Añadir Invitado</button>
+    </div>
+
+    <div formArrayName="invitados">
+      <div class="invitado" *ngFor="let invitado of invitados.controls; let i = index" [formGroupName]="i">
+        
+        <h5>Invitado {{ i + 1 }}</h5>
+
+        <label>Nombre:
+          <input type="text" placeholder="Nombre del Invitado" formControlName="nombre">
+        </label>
+        <div class="error" *ngIf="invitado.get('nombre')?.touched && invitado.get('nombre')?.invalid">
+        <small *ngIf="invitado.get('nombre')?.errors?.['required']">El nombre es requerida.</small>
+      </div>
+        <label>Email:
+          <input type="email" placeholder="Email del Invitado" formControlName="email">
+          <div class="error" *ngIf="invitado.get('email')?.touched && invitado.get('email')?.invalid">
+        <small *ngIf="invitado.get('email')?.errors?.['required']">El email es requerido.</small>
+        <small *ngIf="invitado.get('email')?.errors?.['email']">Email no válido.</small>
+      </div>
+        </label>
+        <label>Edad:
+          <input type="number" placeholder="Edad del Invitado" formControlName="edad">
+        </label>
+        <div class="error" *ngIf="invitado.get('edad')?.touched && invitado.get('edad')?.invalid">
+        <small *ngIf="invitado.get('edad')?.errors?.['min']">La edad debe ser mayor que 0.</small>
+        </div>
+        <button type="button" class="btn-delete" (click)="eliminarInvitado(i)">Eliminar Invitado</button>
+      </div>
+    </div>
+
+    <div class="actions mt-3">
+      <button class="btn-submit" type="submit" [disabled]="formEvento.invalid || invitados.length === 0">Guardar Evento</button>
+    </div>
+     
+  </form>
+</div>

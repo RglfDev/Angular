@@ -1,0 +1,59 @@
+<!-- Formulario para crear o editar una especie -->
+<div class="p-2">
+  <h2 class="mb-4 h4 border-bottom pb-2">
+    {{ editing ? 'Editar Especie' : 'Nueva Especie' }}
+  </h2>
+
+  <form [formGroup]="specieForm" (ngSubmit)="submit()">
+    <!-- Campo de nombre con validaciones-->
+    <div class="mb-3">
+      <label for="name" class="form-label fw-bold">Nombre</label>
+      <input id="name" type="text" formControlName="name" class="form-control"
+        [class.is-invalid]="specieForm.get('name')?.invalid && specieForm.get('name')?.touched">
+      <div class="invalid-feedback">El nombre es obligatorio.</div>
+    </div>
+
+    <!-- Campo de tipo con validaciones -->
+    <div class="mb-3">
+      <label for="type" class="form-label fw-bold">Tipo</label>
+      <select id="type" formControlName="type" class="form-select">
+        <option value="Herbívoro">Herbívoro</option>
+        <option value="Carnívoro">Carnívoro</option>
+        <option value="Planta">Planta</option> 
+      </select>
+    </div>
+
+    <!-- Campo de poblacion con validaciones -->
+    <div class="mb-3">
+      <label for="population" class="form-label fw-bold">Población</label>
+      <input id="population" type="number" formControlName="population" class="form-control"
+        [class.is-invalid]="specieForm.get('population')?.invalid && specieForm.get('population')?.touched">
+      <div class="invalid-feedback">
+        <span *ngIf="specieForm.get('population')?.hasError('required')">Requerido.</span>
+        <span *ngIf="specieForm.get('population')?.hasError('min')">Mínimo 0.</span>
+      </div>
+    </div>
+
+    <!-- Campo de Reproduccion (%) con validaciones -->
+    <div class="mb-3">
+      <label for="reproductionRate" class="form-label fw-bold">Reproducción (%)</label>
+      <input id="reproductionRate" type="number" formControlName="reproductionRate" class="form-control"
+        [class.is-invalid]="specieForm.get('reproductionRate')?.invalid && specieForm.get('reproductionRate')?.touched">
+      <div class="invalid-feedback">
+        <span *ngIf="specieForm.get('reproductionRate')?.hasError('required')">Requerido.</span>
+        <span *ngIf="specieForm.get('reproductionRate')?.hasError('min')">Mínimo 0.</span>
+        <span *ngIf="specieForm.get('reproductionRate')?.hasError('max')">Máximo 100.</span>
+      </div>
+    </div>
+
+    <!-- Botonera para enviar o resetear el formulario, la cual se deshabilita cuando el formulario es invalido -->
+    <div class="d-grid gap-2 mt-4">
+      <button type="submit" class="btn btn-primary" [disabled]="specieForm.invalid">
+        {{ editing ? 'Actualizar Datos' : 'Crear Especie' }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="resetForm()">
+        Limpiar Formulario
+      </button>
+    </div>
+  </form>
+</div>

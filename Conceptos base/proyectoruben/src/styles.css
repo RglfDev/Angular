@@ -1,0 +1,152 @@
+.zona-escolar {
+    background-color: #f4f1ea !important;
+    background-image: radial-gradient(#d1d1d1 1px, transparent 1px) !important;
+    background-size: 25px 25px !important;
+    padding: 20px;
+}
+
+.zona-escolar h1 {
+    color: #2c3e50 !important;
+    font-family: "Comic Sans MS", "Comic Sans", cursive !important; /* La fuente escolar por excelencia */
+    font-size: 3.5rem !important; /* Mucho más grande */
+    text-align: center !important;
+    text-decoration: none !important; /* Quitamos el subrayado que no te gustaba */
+    text-shadow: 2px 2px 0px #bdc3c7 !important; /* Sombra suave para dar relieve */
+    margin-top: 30px !important;
+    margin-bottom: 40px !important;
+    letter-spacing: -1px !important;
+}
+
+/* Un pequeño adorno: una línea doble debajo para que parezca el encabezado de un examen */
+.zona-escolar h1::after {
+    content: "";
+    display: block;
+    width: 200px;
+    height: 4px;
+    background: #e74c3c;
+    margin: 10px auto;
+    border-radius: 2px;
+}
+/* 3. Las tarjetas con el margen rojo de libreta */
+.zona-escolar .card {
+    border: 1px solid #ccc !important;
+    border-left: 8px solid #fb4d3d !important; /* Margen más grueso para que se vea */
+    border-radius: 0 !important;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.1) !important;
+    background-color: white !important;
+}
+
+/* 4. Cabecera de la tabla VERDE PIZARRA */
+/* Forzamos el color de fondo en los TH porque la tabla de Bootstrap es terca */
+.zona-escolar .table-dark th {
+    background-color: #1e3d33 !important; 
+    color: #fff !important;
+    border-bottom: 4px solid #636e72 !important;
+    font-family: 'Courier New', monospace !important;
+    text-align: center;
+}
+
+/* 5. Post-it Amarillo para el formulario */
+.zona-escolar .card-header.bg-warning {
+    background-color: #fff176 !important;
+    border-bottom: 2px dashed #e6db55 !important;
+}
+
+/* 6. Renglones azules para escribir */
+.zona-escolar .form-control {
+    border: none !important;
+    border-bottom: 1px solid #3498db !important;
+    border-radius: 0 !important;
+    background-color: rgba(255,255,255,0.5) !important; /* Un poco de blanco para que se lea bien */
+}
+
+.zona-escolar .btn {
+    border: 2px solid #000 !important;
+    border-radius: 0 !important;
+    box-shadow: 4px 4px 0px #000 !important;
+    font-weight: bold !important;
+    text-transform: uppercase !important;
+    transition: all 0.1s ease-in-out !important;
+    position: relative !important;
+}
+
+/* Efecto cuando se pulsa el botón (se hunde el sello) */
+.zona-escolar .btn:active {
+    box-shadow: 0px 0px 0px #000 !important;
+    transform: translate(3px, 3px) !important;
+}
+
+/* Forzamos que los colores de Bootstrap no quiten el borde negro */
+.zona-escolar .btn-primary, 
+.zona-escolar .btn-warning, 
+.zona-escolar .btn-danger, 
+.zona-escolar .btn-secondary,
+.zona-escolar .btn-outline-danger {
+    border: 2px solid #000 !important;
+}
+
+/* 8. Nota del profe al final */
+.zona-escolar .card-footer {
+    background-color: #fff9c4 !important;
+    border-top: 2px solid #eee !important;
+}
+
+/* 8. Sección de Detalles como una nota pegada */
+.zona-escolar .card-footer {
+    background-color: #fff9c4 !important; /* Amarillo nota adhesiva */
+    border-top: 2px dashed #d4d4d4 !important;
+    position: relative;
+    margin-top: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
+}
+
+/* Efecto de "cinta adhesiva" en la parte superior */
+.zona-escolar .card-footer::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.5); /* Cinta semi-transparente */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    z-index: 1;
+}
+
+/* Título de detalles con fuente manuscrita */
+.zona-escolar .card-footer h2 {
+    font-family: 'Comic Sans MS', cursive !important;
+    color: #5d4037 !important;
+    border-bottom: 1px solid rgba(0,0,0,0.1) !important;
+}
+
+/* Etiquetas de los campos (Title, Capacity, etc.) */
+.zona-escolar .card-footer strong {
+    color: #e67e22 !important; /* Naranja tipo rotulador subrayador */
+    letter-spacing: 1px;
+}
+
+/* El texto de los detalles */
+.zona-escolar .card-footer span {
+    font-family: 'Courier New', monospace; /* Tipo máquina de escribir o caligrafía limpia */
+    color: #2c3e50 !important;
+}
+
+/* Badge de asientos dentro de los detalles */
+.zona-escolar .card-footer .badge {
+    transform: rotate(2deg); /* Un poco torcido para parecer un sello manual */
+    background-color: #3498db !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Mensaje cuando no hay nada seleccionado */
+.zona-escolar #noSelection Container, 
+.zona-escolar .p-5.text-center {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+    border-radius: 10px;
+    font-style: italic;
+    color: #7f8c8d !important;
+}

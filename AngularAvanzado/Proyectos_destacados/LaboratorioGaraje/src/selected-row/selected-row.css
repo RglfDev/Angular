@@ -1,0 +1,46 @@
+/*ESTILOS PARA EL COMPONENTE DE FILA SELECCIONADA*/
+
+/* Contenedor principal de la carpeta */
+.folder-container {
+  position: relative;
+  margin-top: 40px; /* Espacio para la pestaña */
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+}
+
+/* La pestaña superior de la carpeta */
+.folder-tab {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 150px;
+  height: 40px;
+  background-color: #f3d47a; /* Color mostaza/amarillo carpeta */
+  border-radius: 15px 40px 0 0;
+  z-index: 1;
+}
+
+/* El cuerpo de la carpeta (donde va el contenido) */
+.folder-body {
+  position: relative;
+  background-color: #fffef0; /* Papel crema */
+  border: 2px solid #f3d47a;
+  border-radius: 0 15px 15px 15px;
+  padding: 25px;
+  z-index: 2;
+  min-height: 200px;
+}
+
+/* Línea decorativa que simula papel */
+.folder-body hr {
+  border-top: 2px solid #f3d47a;
+  opacity: 0.5;
+}
+
+/* Título estilo "etiqueta" */
+.folder-title {
+  color: #856404;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

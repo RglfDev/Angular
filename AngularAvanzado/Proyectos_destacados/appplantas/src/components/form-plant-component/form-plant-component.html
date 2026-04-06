@@ -1,0 +1,51 @@
+
+<!-- HTML del formulario -->
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+          <!-- Titulo dinámico segun se este editando o creando una planta nueva -->
+          <h2 class="mb-0">{{ editing ? 'Editar Planta' : 'Nueva Planta' }}</h2>
+        </div>
+        <div class="card-body">
+          <!-- Formulario reactivo con validaciones -->
+          <form [formGroup]="plantForm" (ngSubmit)="submitForm()">
+            <!--Campo de nombre con validaciones y mensajes de error-->
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="name"
+                [ngClass]="{
+                  'is-invalid': plantForm.get('name')?.invalid && plantForm.get('name')?.touched,
+                }"
+              />
+              <div
+                class="invalid-feedback"
+                *ngIf="plantForm.get('name')?.invalid && plantForm.get('name')?.touched"
+              >
+                <span *ngIf="plantForm.get('name')?.errors?.['required']">El nombre es obligatorio.</span>
+                <span *ngIf="plantForm.get('name')?.errors?.['minlength']">El nombre debe tener al menos 3 caracteres.</span>
+              </div>
+            </div>
+              <!--Campo CheckBox con validaciones y mensajes de error para el estado de riego-->
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" formControlName="watered" id="watered" />
+              <label class="form-check-label" for="watered">Regada</label>
+            </div>
+
+            <!--Botones para cancelar o enviar el formulario con texto dinamico segun se cree o se edite-->
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-secondary" (click)="backToPlants()">Cancelar</button>
+              <button type="submit" class="btn btn-success">
+                {{ editing ? 'Actualizar' : 'Crear' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

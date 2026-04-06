@@ -1,0 +1,45 @@
+<!-- Interfaz para el filtro de busqueda y seleccion-->
+<div class="filter-container p-3 rounded shadow-sm mb-4">
+  <div class="row align-items-end g-3">
+    <!-- Mediante el input recogemos el valor del filtro de búsqueda -->
+    <div class="col-md-4">
+      <label class="form-label fw-bold text-white">Buscar Especie:</label>
+      <input 
+        type="text" 
+        class="form-control" 
+        placeholder="Ej: Lobo, Roble..." 
+        [(ngModel)]="search" 
+        (ngModelChange)="emitFilters()">
+    </div>
+
+    <!-- Mediante este select filtramos por el tipo de especie -->
+    <div class="col-md-3">
+      <label class="form-label fw-bold text-white">Filtrar por Tipo:</label>
+      <select class="form-select" [(ngModel)]="type" (ngModelChange)="emitFilters()">
+        <option value="">Todos los tipos</option>
+        <option value="Herbívoro">Herbívoro</option>
+        <option value="Carnívoro">Carnívoro</option>
+        <option value="Planta">Planta</option>
+      </select>
+    </div>
+
+    <!-- Mediante este select filtramos por el estado de conservación -->
+    <div class="col-md-3">
+      <label class="form-label fw-bold text-white">Estado:</label>
+      <select class="form-select" [(ngModel)]="status" (ngModelChange)="emitFilters()">
+        <option value="">Todos los estados</option>
+        <option value="Saludable">Saludable</option>
+        <option value="Media">Media</option>
+        <option value="Crítico">Crítico</option>
+      </select>
+    </div>
+
+    <!-- Botón para limpiar los filtros -->
+    <div class="col-md-2">
+      <button class="btn btn-outline-light w-100" (click)="clearFilters()">
+        Reset
+      </button>
+    </div>
+
+  </div>
+</div>

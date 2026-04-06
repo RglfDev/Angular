@@ -1,0 +1,87 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+      <h3 class="mb-0">{{ editing ? 'Editar Producto' : 'Nuevo Producto' }}</h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="productForm" (ngSubmit)="submitForm()">
+        <div>
+        <select
+          class="form-select"
+          formControlName="categoryId"
+          [class.is-invalid]="
+            productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched
+          "
+        >
+          <option value="" disabled selected>Selecciona una categoría</option>
+          <option *ngFor="let category of model.categories" [ngValue]="category.id">
+            {{ getCategoryName(category.id) }}
+          </option>
+        </select>
+        <div class="invalid-feedback">Selecciona una categoría válida.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Nombre del Producto</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="name"
+            [class.is-invalid]="
+              productForm.get('name')?.invalid && productForm.get('name')?.touched
+            "
+          />
+          <div class="invalid-feedback">El nombre es obligatorio (mín. 3 caracteres).</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <textarea
+            class="form-control"
+            formControlName="description"
+            rows="3"
+            [class.is-invalid]="
+              productForm.get('description')?.invalid && productForm.get('description')?.touched
+            "
+          ></textarea>
+          <div class="invalid-feedback">La descripción es obligatoria (mín. 5 caracteres).</div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Precio</label>
+            <div class="input-group">
+              <span class="input-group-text">€</span>
+              <input
+                type="number"
+                class="form-control"
+                formControlName="price"
+                [class.is-invalid]="
+                  productForm.get('price')?.invalid && productForm.get('price')?.touched
+                "
+              />
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Stock</label>
+            <input
+              type="number"
+              class="form-control"
+              formControlName="stock"
+              [class.is-invalid]="
+                productForm.get('stock')?.invalid && productForm.get('stock')?.touched
+              "
+            />
+          </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+          <button type="submit" class="btn btn-success" [disabled]="productForm.invalid">
+            {{ editing ? 'Guardar Cambios' : 'Crear Producto' }}
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="backToProducts()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

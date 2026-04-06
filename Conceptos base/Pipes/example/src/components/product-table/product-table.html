@@ -1,0 +1,66 @@
+<div class="my-2">
+      <label>Tax Rate:</label>
+      <select class="form-select" [(ngModel)]="taxRate">
+            <option value="0">None</option>
+            <option value="10">{{0.1 | percent}}</option>
+            <option value="20">{{0.2 | percent}}</option>
+            <option value="50">{{0.5 | percent}}</option>
+      </select>
+</div>
+
+<div class="my-2">
+      <label>Category Filter:</label>
+      <select class="form-select" [(ngModel)]="categoryFilter">
+            <option value="None">None</option>
+            <option value="Watersports">Watersports</option>
+            <option value="Soccer">Soccer</option>
+            <option value="Chess">Chess</option>
+      </select>
+</div>
+
+<div class="bg-info p-2 text-white">
+      <div>{{getProducts() | json}}</div>
+</div>
+<div>
+      <label> Number of items:</label>
+      <select class="form-select" [(ngModel)]="itemCount" (change)="itemCount = $any($event.target).value">
+            <option *ngFor="let item of getProducts();
+            let i = index" [value]="i">{{i + 1}}</option>
+      </select>
+</div>
+
+<table class="table table-bordered table-striped">
+<thead>
+<tr><th></th><th>Name</th><th>Category</th><th>Price</th><th></th></tr>
+</thead>
+<tbody>
+<tr *paFor="let item of (getProducts() ?? []) | slice:0:(itemCount || 1)  | categoryFilter:categoryFilter;
+        let i = index;
+        let odd = odd;
+        let even = even">
+      <td>{{ i + 1 }}</td>
+      <td [class.bg-info]="odd"
+          [class.bg-warning]="even">
+        {{ item.name | uppercase }}
+</td>
+      <td style="vertical-align:middle">{{ item.category | lowercase }}</td>
+      <td>{{ item.price | addTax:(taxRate ?? 0) | currency:"EUR" : "symbol" : "1.0-2" }}</td>
+      <td class="text-center">
+<button class="btn btn-danger btn-sm"
+                (click)="deleteProduct(item.id)">
+          Delete
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+
+<div class="bg-info text-white p-2">
+      <div>Counter: {{ numbers | async | currency: "USD":"symbol": "1.0-2" }}</div>
+</div>
+
+<div class="bg-info p-2 text-white">
+      <div> Fecha formateada desde object : {{ dateObject | date : 'fullDate'}}</div>
+      <div> Fecha formateada desde string : {{ dateString | date : 'longDate'}}</div>
+      <div> Fecha formateada desde number : {{ dateNumber | date : 'shortDate'}}</div>
+</div>

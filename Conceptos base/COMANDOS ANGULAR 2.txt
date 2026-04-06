@@ -1,0 +1,11 @@
+npm install --global @angular/cli@latest instalar angular en el ordenador
+
+ng versión  --->  ver las versiones que se tienen en el ordenador
+
+ng new example --routing false --style css --skip-git --skip-tests (aquí es para crear proyecto de angular)
+
+ng serve (arrancar el servidor)
+
+ng generate component "nombrecomponente"  -----> Esto es desde la carpeta de src para crear un componente de angular
+
+ng g directive attr.directive  ----> CREAR UNA DIRECTIVA CON ANGULAR, EN LA CARPETA SRC/DIRECTIVE (g->generate)(attr.directive es el nombre)

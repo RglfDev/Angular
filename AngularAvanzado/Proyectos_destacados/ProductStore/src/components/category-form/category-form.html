@@ -1,0 +1,70 @@
+<div class="card shadow-sm border-0 mt-4">
+  <div class="card-header py-3" [ngClass]="editing ? 'bg-warning text-dark' : 'bg-primary text-white'">
+    <h5 class="card-title mb-0 d-flex align-items-center">
+      <span *ngIf="editing">
+        <i class="bi bi-pencil-square me-2"></i> Editando Categoría #{{ currentId }}
+      </span>
+      <span *ngIf="!editing">
+        <i class="bi bi-plus-circle me-2"></i> Crear Nueva Categoría
+      </span>
+    </h5>
+  </div>
+
+  <div class="card-body p-4">
+    <form [formGroup]="categoryForm" (ngSubmit)="save()">
+      
+      <div class="mb-4">
+        <label for="categoryName" class="form-label fw-bold">Nombre de la Categoría</label>
+        <div class="input-group has-validation">
+          <span class="input-group-text bg-light">
+            <i class="bi bi-tag text-muted"></i>
+          </span>
+          <input 
+            type="text" 
+            id="categoryName"
+            class="form-control form-control-lg" 
+            formControlName="name"
+            placeholder="Escribe el nombre aquí..."
+            [class.is-invalid]="categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched"
+          >
+          
+          <div class="invalid-feedback">
+            <span *ngIf="categoryForm.get('name')?.hasError('required')">El nombre es obligatorio.</span>
+            <span *ngIf="categoryForm.get('name')?.hasError('minlength')">Mínimo 3 caracteres.</span>
+          </div>
+        </div>
+        <div class="form-text text-muted">
+          Asigna un nombre descriptivo para agrupar tus productos.
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center">
+        <button 
+          type="button" 
+          class="btn btn-outline-secondary px-4" 
+          (click)="resetForm()"
+          *ngIf="editing || categoryForm.dirty"
+        >
+          Cancelar
+        </button>
+        
+        <div [class.ms-auto]="!editing && !categoryForm.dirty">
+          <button 
+            type="submit" 
+            class="btn btn-lg shadow-sm px-5"
+            [ngClass]="editing ? 'btn-warning' : 'btn-success'"
+            [disabled]="categoryForm.invalid"
+          >
+            <i class="bi bi-check-lg me-1"></i>
+            {{ editing ? 'Actualizar' : 'Guardar Categoría' }}
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<div class="text-center mt-2" *ngIf="!categoryForm.dirty && !editing">
+  <small class="text-muted italic">Selecciona una fila de la tabla para editar o rellena los campos para crear.</small>
+</div>

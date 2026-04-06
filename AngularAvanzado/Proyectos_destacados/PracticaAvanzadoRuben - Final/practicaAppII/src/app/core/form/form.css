@@ -1,0 +1,90 @@
+/* 1. El contenedor del formulario (Ahora Slate 800) */
+form {
+    background-color: #1e293b !important;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+/* 2. Títulos de los campos (Ahora en Cyan) */
+.form-label, label {
+    color: #38bdf8 !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* 3. Inputs y Selects (Ahora casi negros) */
+.form-control, .form-select {
+    background-color: #0f172a !important; /* Fondo ultra oscuro */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px;
+    padding: 12px;
+    color: #f1f5f9 !important; /* Texto casi blanco */
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* 4. Efecto de foco  */
+.form-control:focus, .form-select:focus {
+    background-color: #0f172a !important;
+    border-color: #38bdf8 !important; 
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.1) !important;
+    outline: none;
+}
+
+/* 5. Botones (Adaptados al estilo Slate/Cyan) */
+.btn-primary {
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%) !important;
+    border: none;
+    padding: 12px 30px;
+    font-weight: 700;
+    color: #0f172a !important;
+    width: 100%;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%) !important;
+    border: none;
+    font-weight: 700;
+    color: #0f172a !important;
+}
+
+.btn-secondary {
+    background-color: #334155 !important;
+    border: none;
+    color: #f1f5f9 !important;
+}
+
+/* 6. Caja de errores (Adaptada a fondo oscuro) */
+.text-danger.small {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    color: #f87171 !important;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 6px;
+    border-left: 4px solid #ef4444;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+/* Estado de error en inputs */
+.form-control.is-invalid, .form-select.is-invalid {
+    border-color: #ef4444 !important;
+    background-color: rgba(239, 68, 68, 0.05) !important;
+}
+
+/* 7. Estilo para el textarea */
+textarea.form-control {
+    min-height: 100px;
+    resize: none;
+}

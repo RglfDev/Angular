@@ -1,0 +1,22 @@
+<div>
+    <form #form="ngForm">
+        <label>Fahrenheit</label>
+        <input
+        type="number"
+        name="fahrenheit"
+        [(ngModel)]="fahrenheit"
+        (ngModelChange)="convertToCelsius()"
+        placeholder="Ej...45"/>
+
+        <label>Celsius</label>
+        <input
+        type="number"
+        name="celsius"
+        [(ngModel)]="celsius"
+        (ngModelChange)="convertToFahrenheit()"
+        placeholder="Ej...45"/>
+
+        <button class="reset" (onclick)="resetForm()">Reset</button>
+
+    </form>
+</div>

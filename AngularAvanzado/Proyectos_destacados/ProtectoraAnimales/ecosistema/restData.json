@@ -1,0 +1,52 @@
+{
+  "species": [
+    {
+      "id": "2",
+      "name": "Ciervo Rojo",
+      "type": "Herbívoro",
+      "population": 120,
+      "reproductionRate": 15,
+      "conservationStatus": "Saludable"
+    },
+    {
+      "id": "3",
+      "name": "Roble Comúnnn",
+      "type": "Planta",
+      "population": 200,
+      "reproductionRate": 30,
+      "conservationStatus": "Saludable"
+    },
+    {
+      "id": "4",
+      "name": "Águila Real",
+      "type": "Carnívoro",
+      "population": 15,
+      "reproductionRate": 10,
+      "conservationStatus": "Crítico"
+    },
+    {
+      "id": "5",
+      "name": "Zorro Rojo",
+      "type": "Carnívoro",
+      "population": 355,
+      "reproductionRate": 25,
+      "conservationStatus": "Saludable"
+    },
+    {
+      "id": "6",
+      "name": "Pino Silvestre",
+      "type": "Planta",
+      "population": 150,
+      "reproductionRate": 20,
+      "conservationStatus": "Saludable"
+    },
+    {
+      "id": "9",
+      "name": "Lirios del Agua",
+      "type": "Planta",
+      "population": 100,
+      "reproductionRate": 35,
+      "conservationStatus": "Saludable"
+    }
+  ]
+}

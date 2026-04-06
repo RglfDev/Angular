@@ -1,0 +1,18 @@
+import { ErrorHandler, Injectable, NgZone } from "@angular/core";
+import { MessageService } from "./message";
+import { Message } from "./message.model";
+
+@Injectable({
+    providedIn: "root"
+})
+
+export class MessageErrorHandler implements ErrorHandler {
+
+constructor(private messageService: MessageService, private ngZone: NgZone){
+
+}
+    handleError(error: any): void {
+        let msg = error instanceof Error ? error.message : error.toString();
+        this.ngZone.run(() => this.messageService.reportMessage(new Message(msg, true)),0);
+    }
+}

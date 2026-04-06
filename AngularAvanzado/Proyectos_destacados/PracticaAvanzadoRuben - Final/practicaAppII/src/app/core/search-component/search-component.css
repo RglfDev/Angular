@@ -1,0 +1,37 @@
+/* Localizamos el div que tiene bg-light y lo fuerza al color Slate */
+.row.bg-light {
+    background-color: #1e293b !important; 
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 25px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Etiquetas en Cyan */
+.form-label {
+    color: #38bdf8 !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+/* Inputs y Selects oscurecidos */
+.form-control, .form-select {
+    background-color: #0f172a !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #f1f5f9 !important;
+    border-radius: 10px;
+    padding: 10px 15px;
+}
+
+/* El texto de ayuda (placeholder) */
+.form-control::placeholder {
+    color: #64748b !important;
+}
+
+/* Efecto al hacer foco */
+.form-control:focus, .form-select:focus {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+    outline: none;
+}

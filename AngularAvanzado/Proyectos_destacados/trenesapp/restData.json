@@ -1,0 +1,52 @@
+{
+  "trains": [
+    {
+      "id": "1",
+      "name": "intercity express",
+      "departure": "2025-01-15T08:30:00",
+      "destination": "Madrid"
+    },
+    {
+      "id": "2",
+      "name": "regional commuter",
+      "departure": "2025-01-15T10:45:00",
+      "destination": "Barcelona"
+    },
+    {
+      "id": "3",
+      "name": "high speed train",
+      "departure": "2025-01-14T18:15:00",
+      "destination": "Sevilla"
+    },
+    {
+      "id": "4",
+      "name": "night sleeper",
+      "departure": "2025-01-25T22:30",
+      "destination": "Cartago"
+    },
+    {
+      "id": "5",
+      "name": "freight carrier",
+      "departure": "2025-01-15T04:00:00",
+      "destination": "Bilbao"
+    },
+    {
+      "id": "9e8d",
+      "name": "Ave",
+      "departure": "2026-02-18T23:02",
+      "destination": "Benalmadena"
+    },
+    {
+      "id": "896e",
+      "name": "Prueba",
+      "departure": "2026-02-16T23:08",
+      "destination": "Bilbaos"
+    },
+    {
+      "id": "4cb1",
+      "name": null,
+      "departure": null,
+      "destination": null
+    }
+  ]
+}

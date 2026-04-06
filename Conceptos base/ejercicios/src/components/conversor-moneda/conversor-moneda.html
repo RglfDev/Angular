@@ -1,0 +1,30 @@
+<div>
+    <h1>Conversor de moneda</h1>
+    <div>
+        <label>Introduce una cantidad</label>
+        <input
+        type="text"
+        name="coinInput"
+        #coinInput="ngModel"
+        [(ngModel)]="cifraInput"
+        />
+        <div *ngIf="esNaN(cifraInput)"
+         [ngClass]="{'text-danger': esNaN(cifraInput)}">Solo se permiten numeros</div>
+    </div>
+    <div>
+        <select
+        name="selectorMoneda"
+        #selectorMoneda="ngModel"
+        [(ngModel)]="monedaSeleccionada">
+            <option *ngFor="let moneda of Monedas" [ngValue]="moneda">
+                {{moneda.text}}
+            </option>
+        </select>
+    </div>
+    <div>
+        <h3>Resultado: {{calcularTotal()}}</h3>
+    </div>
+    <div>
+        <button (click)="reset()">Reset</button>
+    </div>
+</div>

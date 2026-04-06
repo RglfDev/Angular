@@ -1,0 +1,33 @@
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h1 class="h3 border-bottom pb-2">Selector con datos</h1>
+        
+        <div class="mb-3">
+            <label class="form-label fw-bold">Selecciona una opcion</label>
+            
+            <select
+                name="selectorProductos"
+                class="form-select"
+                #selectorProductos="ngModel"
+                [(ngModel)]="itemSeleccionado">
+                <option *ngFor="let item of opcionesLista" [ngValue]="item">
+                    {{ item.value === 0 ? 'Selecciona una categoría...' : item.name }}
+                </option>
+            </select>
+
+            <div class="mt-2">
+                <span *ngIf="itemSeleccionado?.value === 0" class="text-danger">
+                    <strong>Nada seleccionado</strong>
+                </span>
+                
+                <span *ngIf="itemSeleccionado?.value !==0" class="text-success">
+                    {{itemSeleccionado?.text}}
+                </span>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2 d-md-block">
+            <button class="btn btn-secondary" (click)="this.resetSelector()"> Reset</button>
+        </div>
+    </div>
+</div>
